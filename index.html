@@ -10,15 +10,17 @@
 body{background:#000;color:#fff;text-align:center;overflow-x:hidden}
 .container{max-width:800px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
 
-/* FOREST GATE - LEFT & RIGHT */
+/* FOREST SIDES */
 .forest-left,.forest-right{position:fixed;top:0;bottom:0;width:110px;z-index:1;pointer-events:none;overflow:hidden;opacity:0.9}
 .forest-left{left:0}
 .forest-right{right:0;transform:scaleX(-1)}
 .vine{position:absolute;width:6px;top:0;bottom:0;background:linear-gradient(#2d5a1a,#1a3a0f,#2d5a1a);left:50px}
-.forest-right .vine{left:50px}
 .leaf{position:absolute;font-size:34px;filter:drop-shadow(0 0 6px rgba(0,255,0,0.3))}
 .top-gate{position:fixed;top:0;left:0;right:0;height:90px;z-index:1;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px;font-size:38px;opacity:0.95}
-.top-gate span{margin-top:5px}
+
+/* FALLING LEAVES ANIMATION */
+.falling{position:fixed;top:-50px;z-index:1;pointer-events:none;font-size:26px;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:0.3}}
 
 header{padding:80px 20px 20px}
 .eyebrow{color:#d4af37;font-size:20px;letter-spacing:1px;font-family:Arial,sans-serif;text-transform:uppercase}
@@ -43,10 +45,19 @@ h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
 .link span{color:#d4af37;font-family:Arial,sans-serif;font-weight:bold}
 footer{padding:40px 20px 50px;color:#777;font-family:Arial,sans-serif;font-size:14px;line-height:1.6}
 footer b{color:#d4af37}
+.earth{font-size:60px;margin-bottom:10px;display:block}
 @media(max-width:700px){h1{font-size:44px}.gold-big{font-size:38px}.card .big{font-size:42px}.grid{grid-template-columns:1fr}.forest-left,.forest-right{width:55px;opacity:0.6}.leaf{font-size:22px}.top-gate{font-size:26px;height:60px}}
 </style>
 </head>
 <body>
+
+<!-- FALLING LEAVES -->
+<div class="falling" style="left:10%;animation-duration:7s;animation-delay:0s">🍃</div>
+<div class="falling" style="left:25%;animation-duration:9s;animation-delay:1s">🌿</div>
+<div class="falling" style="left:40%;animation-duration:8s;animation-delay:2s">🍂</div>
+<div class="falling" style="left:60%;animation-duration:10s;animation-delay:0.5s">🍃</div>
+<div class="falling" style="left:75%;animation-duration:7s;animation-delay:1.5s">🌿</div>
+<div class="falling" style="left:90%;animation-duration:9s;animation-delay:2.5s">🍂</div>
 
 <!-- FOREST GATE TOP -->
 <div class="top-gate"><span>🌿🍃🌿</span><span>🌿🍃🌿🍃🌿</span><span>🌿🍃🌿</span></div>
@@ -114,6 +125,7 @@ footer b{color:#d4af37}
 </div>
 
 <footer>
+<span class="earth">🌎🌿🌍</span>
 <p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>© 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
 </footer>
 </div>
