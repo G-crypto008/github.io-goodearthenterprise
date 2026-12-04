@@ -40,6 +40,16 @@ h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
 .security h2{color:#2ecc71;font-family:Arial,sans-serif;font-size:22px;margin-bottom:15px;text-align:center}
 .security ul{list-style:none;font-family:Arial,sans-serif;font-size:15px;line-height:1.8;color:#d8d8d8}
 .security li{margin-bottom:8px}
+/* DETECTOR STYLE */
+.detector{border:1px solid #d4af37;border-radius:20px;padding:30px;margin:40px auto 0;max-width:700px;background:#0a0a0a;box-shadow:0 0 30px rgba(212,175,55,0.2)}
+.detector h2{color:#d4af37;font-family:Arial,sans-serif;font-size:22px;margin-bottom:10px}
+.detector p{font-family:Arial,sans-serif;font-size:15px;color:#d8d8d8;line-height:1.6}
+.detector .count{font-size:28px;color:#2ecc71;font-weight:900;margin:12px 0}
+.detector .live-dot{display:inline-block;width:12px;height:12px;background:#2ecc71;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #2ecc71;animation:blink 1.2s infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
+.detector input,.detector textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;font-family:Arial,sans-serif;font-size:14px;margin-top:10px}
+.detector button{width:100%;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;padding:14px;border-radius:50px;border:none;margin-top:12px;cursor:pointer}
+.detector .note{font-size:12px;color:#888;margin-top:10px}
 .platforms{padding:40px 0 20px}
 .platforms h2{color:#d4af37;font-family:Arial,sans-serif;font-size:28px;margin-bottom:20px}
 .link{display:flex;justify-content:space-between;align-items:center;background:#0a0a0a;border:1px solid #333;border-radius:14px;padding:16px 20px;margin-bottom:12px;text-decoration:none;color:#fff;text-align:left}
@@ -115,6 +125,29 @@ footer b{color:#d4af37}
 <li>✅ <b>Declared Dec 02, 2026</b> - Gelo declared stricter AI & Security before Big Tech.</li>
 </ul>
 </div>
+
+<!-- DETECTOR START - GELO'S PLACE DETECTOR -->
+<div class="detector" id="detector">
+<h2><span class="live-dot"></span>👁️ LIVE DETECTOR - GELO'S PLACE</h2>
+<p>Detector is <b style="color:#2ecc71">ACTIVE</b>. Kapag may bumisita o gustong mag-observe, naka-log yan dito.</p>
+<div class="count">👥 Visitors: <span id="visitorCount">Loading...</span></div>
+<p id="detectorStatus" style="color:#2ecc71">🟢 System Online - Monitoring...</p>
+<p style="margin-top:15px">Gusto mo mag-observe sa Gelo's Place? Magpa-notify kay Gelo:</p>
+<form action="https://formsubmit.co/YOUR-EMAIL-HERE" method="POST">
+<input type="hidden" name="_subject" value="👁️ Bagong Bumisita sa Gelo's Place!">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="name" placeholder="Pangalan mo" required>
+<input type="text" name="message" placeholder="Gusto ko mag-observe sa Gelo's Place..." required>
+<input type="hidden" name="page" id="pageInfo" value="">
+<input type="hidden" name="time" id="timeInfo" value="">
+<button type="submit">👀 NOTIFY GELO - Gusto Ko Mag-Observe</button>
+</form>
+<p class="note">🔒 Encrypted & Private. Hindi namin kinukuha ang password mo. Pangalan lang at message. Si Gelo lang makakakita ng notification sa email niya.</p>
+<p class="note" id="lastVisit"></p>
+</div>
+<!-- DETECTOR END -->
+
 <div class="platforms" id="platforms">
 <h2>MY PLATFORMS</h2>
 <a class="link" href="https://www.facebook.com/share/1Ec4TT1jyn/"><div><b>🔒 Facebook Page 1</b><small>Good Earth Enterprise</small></div><span>Visit &rarr;</span></a>
@@ -130,8 +163,23 @@ footer b{color:#d4af37}
 </div>
 <footer>
 <span class="earth">🌎🌿🌍</span>
-<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
+<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | 👁️ Detector Active | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
 </footer>
 </div>
-</body>
-</html>
+
+<script>
+// DETECTOR LOGIC
+document.getElementById('pageInfo').value = window.location.href;
+document.getElementById('timeInfo').value = new Date().toLocaleString('en-PH', {timeZone:'Asia/Manila'});
+
+// 1. VISITOR COUNTER - CountAPI
+fetch('https://api.countapi.xyz/hit/g-crypto008-gelos-place/visits')
+.then(res => res.json())
+.then(data => {
+  document.getElementById('visitorCount').innerText = data.value + " na tao";
+})
+.catch(() => {
+  let local = localStorage.getItem('gelo_visits') || 0;
+  local = parseInt(local) + 1;
+  localStorage.setItem('gelo_visits', local);
+  document.getElementById('visitorCount').innerText = local + " na tao (Offline
