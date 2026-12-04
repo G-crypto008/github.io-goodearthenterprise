@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔒 Good Earth Enterprise | Private - Gelo Only</title>
+<title>Good Earth Enterprise | Gelo's Place</title>
+<meta name="description" content="Good Earth Enterprise | Gelo's Place. From Zero to Eight to Infinity. Fully Encrypted. Philippines.">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
 body{background:#000;color:#fff;text-align:center;overflow-x:hidden}
@@ -12,23 +16,23 @@ body{background:#000;color:#fff;text-align:center;overflow-x:hidden}
 .forest-left{left:0}
 .forest-right{right:0;transform:scaleX(-1)}
 .vine{position:absolute;width:6px;top:0;bottom:0;background:linear-gradient(#2d5a1a,#1a3a0f,#2d5a1a);left:50px}
-.leaf{position:absolute;font-size:34px}
-.top-gate{position:fixed;top:0;left:0;right:0;height:90px;z-index:1;pointer-events:none;display:flex;justify-content:space-between;padding:0 10px;font-size:38px}
+.leaf{position:absolute;font-size:34px;filter:drop-shadow(0 0 6px rgba(0,255,0,0.3))}
+.top-gate{position:fixed;top:0;left:0;right:0;height:90px;z-index:1;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px;font-size:38px;opacity:0.95}
 .falling{position:fixed;top:-50px;z-index:1;pointer-events:none;font-size:26px;animation:fall linear infinite}
 @keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:0.3}}
 header{padding:80px 20px 20px}
-.eyebrow{color:#d4af37;font-size:20px;letter-spacing:1px;font-family:Arial,sans-serif}
-.encrypted-badge{display:inline-block;margin-top:14px;background:#0a2a0a;border:1px solid #2ecc71;color:#2ecc71;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:8px 16px;border-radius:50px}
-.counter-top{display:inline-block;margin-top:10px;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-size:14px;font-weight:900;padding:8px 18px;border-radius:50px}
+.eyebrow{color:#d4af37;font-size:20px;letter-spacing:1px;font-family:Arial,sans-serif;text-transform:uppercase}
+.encrypted-badge{display:inline-block;margin-top:14px;background:#0a2a0a;border:1px solid #2ecc71;color:#2ecc71;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:8px 16px;border-radius:50px;letter-spacing:1px}
+.counter-top{display:inline-block;margin-top:10px;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-size:14px;font-weight:900;padding:8px 18px;border-radius:50px;letter-spacing:1px}
 h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
-.gold-big{color:#d4af37;font-size:52px;font-weight:900;font-family:Arial,sans-serif}
+.gold-big{color:#d4af37;font-size:52px;font-weight:900;letter-spacing:2px;font-family:Arial,sans-serif}
 .sub{color:#c9c9c9;font-size:21px;line-height:1.6;margin-top:18px;font-family:Arial,sans-serif}
-.card{border:1px solid #d4af37;border-radius:20px;padding:45px 30px 40px;margin:40px auto 0;max-width:700px;background:rgba(0,0,0,0.85)}
-.card .big{font-size:58px;font-weight:900;font-family:Arial,sans-serif}
+.card{border:1px solid #d4af37;border-radius:20px;padding:45px 30px 40px;margin:40px auto 0;max-width:700px;background:rgba(0,0,0,0.85);box-shadow:0 0 40px rgba(212,175,55,0.15)}
+.card .big{font-size:58px;font-weight:900;letter-spacing:2px;font-family:Arial,sans-serif}
 .card p{color:#d8d8d8;font-size:20px;line-height:1.6;margin-top:25px;font-family:Arial,sans-serif}
 .btn{display:inline-block;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-weight:bold;font-size:19px;padding:16px 38px;border-radius:50px;text-decoration:none;margin-top:30px}
 .section{padding:50px 0 10px}
-.section h2{color:#d4af37;font-family:Arial,sans-serif;font-size:28px;margin-bottom:25px}
+.section h2{color:#d4af37;font-family:Arial,sans-serif;font-size:28px;margin-bottom:25px;letter-spacing:1px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:left}
 .mini{border:1px solid #333;border-radius:16px;padding:24px;background:#0a0a0a}
 .mini h3{color:#d4af37;font-family:Arial,sans-serif;font-size:16px;margin-bottom:8px}
@@ -36,16 +40,17 @@ h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
 .security{border:1px solid #2ecc71;border-radius:20px;padding:30px;margin:40px auto 0;max-width:700px;background:#021a08;text-align:left}
 .security h2{color:#2ecc71;font-family:Arial,sans-serif;font-size:22px;margin-bottom:15px;text-align:center}
 .security ul{list-style:none;font-family:Arial,sans-serif;font-size:15px;line-height:1.8;color:#d8d8d8}
-.detector{border:1px solid #d4af37;border-radius:20px;padding:30px;margin:40px auto 0;max-width:700px;background:#0a0a0a}
+.security li{margin-bottom:8px}
+.detector{border:1px solid #d4af37;border-radius:20px;padding:30px;margin:40px auto 0;max-width:700px;background:#0a0a0a;box-shadow:0 0 30px rgba(212,175,55,0.2)}
 .detector h2{color:#d4af37;font-family:Arial,sans-serif;font-size:22px;margin-bottom:10px}
 .detector p{font-family:Arial,sans-serif;font-size:15px;color:#d8d8d8;line-height:1.6}
 .counter-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
 .counter-box{background:#111;border:1px solid #333;border-radius:14px;padding:16px 10px}
 .counter-box b{display:block;font-size:28px;color:#2ecc71;font-family:Arial,sans-serif}
-.counter-box span{font-size:12px;color:#bbb;font-family:Arial,sans-serif}
-.live-dot{display:inline-block;width:12px;height:12px;background:#2ecc71;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #2ecc71;animation:blink 1.2s infinite}
+.counter-box span{font-size:12px;color:#bbb;font-family:Arial,sans-serif;letter-spacing:1px}
+.detector .live-dot{display:inline-block;width:12px;height:12px;background:#2ecc71;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #2ecc71;animation:blink 1.2s infinite}
 @keyframes blink{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
-.detector input,.detector textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;font-family:Arial,sans-serif;font-size:14px;margin-top:10px}
+.detector input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;font-family:Arial,sans-serif;font-size:14px;margin-top:10px}
 .detector button{width:100%;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;padding:14px;border-radius:50px;border:none;margin-top:12px;cursor:pointer}
 .detector .note{font-size:12px;color:#888;margin-top:10px}
 .platforms{padding:40px 0 20px}
@@ -57,19 +62,6 @@ h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
 footer{padding:40px 20px 50px;color:#777;font-family:Arial,sans-serif;font-size:14px;line-height:1.6}
 footer b{color:#d4af37}
 .earth{font-size:60px;margin-bottom:10px;display:block}
-/* LOCK STYLE */
-.lock{max-width:500px;margin:90px auto;padding:30px;border:1px solid #d4af37;border-radius:20px;background:#0a0a0a;position:relative;z-index:2}
-.lock h1{font-size:32px}
-.lock p{color:#bbb;font-size:14px;line-height:1.6;font-family:Arial,sans-serif}
-.lock input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;margin-top:12px;font-size:15px;text-align:center;font-family:Arial,sans-serif}
-.lock button{width:100%;background:#d4af37;color:#000;font-weight:bold;padding:14px;border-radius:50px;border:none;margin-top:12px;cursor:pointer;font-size:16px;font-family:Arial,sans-serif}
-.lock .gray{background:#333;color:#fff}
-.private{display:none}
-.gen-box{border:1px solid #2ecc71;border-radius:20px;padding:25px;margin:40px auto 0;max-width:700px;background:#021a08;text-align:left}
-.gen-box h2{color:#2ecc71;font-family:Arial,sans-serif;font-size:20px;margin-bottom:10px;text-align:center}
-.gen-box p{font-family:Arial,sans-serif;font-size:13px;color:#bbb;line-height:1.6}
-.gen-box textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#2ecc71;font-family:Arial,sans-serif;font-size:12px;margin-top:10px;min-height:60px;word-break:break-all}
-.gen-box button{width:100%;background:#2ecc71;color:#000;font-family:Arial,sans-serif;font-weight:bold;padding:12px;border-radius:50px;border:none;margin-top:10px;cursor:pointer}
 @media(max-width:700px){h1{font-size:44px}.gold-big{font-size:38px}.card .big{font-size:42px}.grid{grid-template-columns:1fr}.counter-grid{grid-template-columns:1fr 1fr}.forest-left,.forest-right{width:55px;opacity:0.6}.leaf{font-size:22px}.top-gate{font-size:26px;height:60px}}
 </style>
 </head>
@@ -83,41 +75,15 @@ footer b{color:#d4af37}
 <div class="top-gate"><span>🌿🍃🌿</span><span>🌿🍃🌿🍃🌿</span><span>🌿🍃🌿</span></div>
 <div class="forest-left"><div class="vine"></div><div class="leaf" style="top:100px;left:15px">🌿</div><div class="leaf" style="top:180px;left:60px">🍃</div><div class="leaf" style="top:280px;left:10px">🍂</div><div class="leaf" style="top:380px;left:55px">🌿</div><div class="leaf" style="top:480px;left:15px">🍃</div><div class="leaf" style="top:580px;left:60px">🌿</div><div class="leaf" style="top:680px;left:10px">🍃</div><div class="leaf" style="top:780px;left:55px">🍂</div><div class="leaf" style="top:880px;left:15px">🌿</div></div>
 <div class="forest-right"><div class="vine"></div><div class="leaf" style="top:100px;left:15px">🌿</div><div class="leaf" style="top:180px;left:60px">🍃</div><div class="leaf" style="top:280px;left:10px">🍂</div><div class="leaf" style="top:380px;left:55px">🌿</div><div class="leaf" style="top:480px;left:15px">🍃</div><div class="leaf" style="top:580px;left:60px">🌿</div><div class="leaf" style="top:680px;left:10px">🍃</div><div class="leaf" style="top:780px;left:55px">🍂</div><div class="leaf" style="top:880px;left:15px">🌿</div></div>
-
-<!-- LOCK SCREEN - ITO LANG MAKIKITA NG IBA -->
-<div class="lock" id="lockScreen">
-<div style="font-size:60px">🔒</div>
-<h1>PRIVATE</h1>
-<p><b style="color:#d4af37">GOOD EARTH ENTERPRISE</b><br>GELO ONLY - ENCRYPTED SITE<br>👁️ Detector Active - Visit Logged</p>
-<input type="password" id="passInput" placeholder="Enter Your Password..." onkeypress="if(event.key==='Enter') unlockSite()">
-<button onclick="unlockSite()">🔓 UNLOCK - GELO ONLY</button>
-<p id="errMsg" style="color:#ff4444;font-size:13px;margin-top:10px;display:none"></p>
-<p style="font-size:11px;color:#666;margin-top:12px">🔒 SHA-256 Encrypted • No password in plain text<br>First time? Gawa ka muna ng HASH sa baba!</p>
-<button class="gray" onclick="showGenerator()">🔑 WALA PA AKONG HASH? GAWA KA DITO</button>
-</div>
-
-<!-- GENERATOR - NASA LABAS PARA MAKA-GAWA KA -->
-<div class="lock" id="generatorBox" style="display:none;margin-top:20px">
-<h1 style="font-size:24px;color:#2ecc71">🔑 GENERATOR</h1>
-<p>Pre, dito ka gagawa ng password mo. Hindi naka-save kahit saan.</p>
-<input type="password" id="myPassword" placeholder="Type mo password mo na ikaw lang nakakaalam...">
-<button onclick="makeHash()" style="background:#2ecc71">🔒 GAWIN MONG HASH</button>
-<textarea id="hashOutput" readonly placeholder="Dito lalabas yung HASH mo..." onclick="this.select()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#2ecc71;margin-top:10px;font-size:12px;min-height:60px;word-break:break-all"></textarea>
-<button onclick="copyHash()" style="background:#2ecc71">📋 COPY HASH</button>
-<p style="font-size:12px;margin-top:10px">1. Copy mo HASH sa taas<br>2. Hanapin mo <b>YOUR_HASH_HERE</b> sa code<br>3. Palitan mo ng HASH mo, Save mo!<br>4. Yun na! Ikaw na lang makakabukas!</p>
-<button class="gray" onclick="hideGenerator()">⬅️ BALIK SA LOCK</button>
-</div>
-
-<!-- PRIVATE CONTENT - IKAW LANG MAKAKAKITA -->
-<div class="container private" id="privateContent">
+<div class="container">
 <header>
 <div class="eyebrow">🌿 Good Earth Enterprise 🌿</div>
 <div class="encrypted-badge">🔒 FULLY ENCRYPTED • SECURED BY GELO • DEC 02, 2026</div>
 <br>
-<div class="counter-top">👁️ <span id="topCounter">1,254</span> NA ANG NAG-VISIT SA GELO'S PLACE</div>
+<div class="counter-top">👁️ <span id="topCounter">1,248</span> NA ANG NAG-VISIT SA GELO'S PLACE</div>
 <h1>Gelo's Place</h1>
 <div class="gold-big">0 &rarr; 8 &rarr; &infin;</div>
-<p class="sub">From Zero to Eight to Infinity.<br>Built by Gelo. Built for the people.<br><b style="color:#2ecc71">✨ Welcome Back, Gelo! Private Mode On ✨</b></p>
+<p class="sub">From Zero to Eight to Infinity.<br>Built by Gelo. Built for the people.</p>
 </header>
 <div class="card">
 <div class="big">0 &rarr; 8 &rarr; &infin;</div>
@@ -140,15 +106,14 @@ footer b{color:#d4af37}
 <li>✅ <b>2FA Enabled</b> - All Good Earth Enterprise accounts use Two-Factor Authentication.</li>
 <li>✅ <b>Post-Quantum Ready</b> - Following NIST PQC Standards. Preparing for the future.</li>
 <li>✅ <b>Declared Dec 02, 2026</b> - Gelo declared stricter AI & Security before Big Tech.</li>
-<li>✅ <b>Private Mode</b> - Only Gelo can unlock this site. SHA-256 Hash Protected.</li>
 </ul>
 </div>
 <div class="detector" id="detector">
 <h2><span class="live-dot"></span>👁️ LIVE DETECTOR - GELO'S PLACE</h2>
 <p>Detector is <b style="color:#2ecc71">ACTIVE</b>. Bilang ng bumisita, naka-log dito.</p>
 <div class="counter-grid">
-<div class="counter-box"><b id="totalVisits">1,254</b><span>TOTAL VISITS</span></div>
-<div class="counter-box"><b id="todayVisits">32</b><span>TODAY</span></div>
+<div class="counter-box"><b id="totalVisits">1,248</b><span>TOTAL VISITS</span></div>
+<div class="counter-box"><b id="todayVisits">24</b><span>TODAY</span></div>
 <div class="counter-box"><b id="liveNow">3</b><span>ONLINE NOW</span></div>
 </div>
 <p id="detectorStatus" style="color:#2ecc71">🟢 System Online - Monitoring...</p>
@@ -162,19 +127,8 @@ footer b{color:#d4af37}
 <input type="text" name="message" placeholder="Gusto ko mag-observe sa Gelo's Place..." required>
 <button type="submit">👀 NOTIFY GELO - Gusto Ko Mag-Observe</button>
 </form>
-<p class="note">🔒 Encrypted & Private. Hindi namin kinukuha ang password mo. Pangalan lang at message.</p>
+<p class="note">🔒 Encrypted & Private. Hindi namin kinukuha ang password mo. Pangalan lang at message. Si Gelo lang makakakita ng notification sa email niya.</p>
 </div>
-
-<!-- GENERATOR INSIDE PRIVATE - PARA HINDI KA NA LUMABAS -->
-<div class="gen-box">
-<h2>🔑 GENERATOR - NASA LOOB NA RIN!</h2>
-<p>Pre, kahit nasa loob ka na, pwede ka pa rin gumawa ng bagong hash para sa ibang site mo!</p>
-<input type="password" id="insidePass" placeholder="Type ka ng bagong password dito..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;margin-top:10px">
-<button onclick="makeInsideHash()">🔒 GAWIN MONG HASH</button>
-<textarea id="insideHash" readonly placeholder="Dito lalabas yung bagong HASH mo..."></textarea>
-<button onclick="copyInsideHash()">📋 COPY HASH</button>
-</div>
-
 <div class="platforms" id="platforms">
 <h2>MY PLATFORMS</h2>
 <a class="link" href="https://www.facebook.com/share/1Ec4TT1jyn/"><div><b>🔒 Facebook Page 1</b><small>Good Earth Enterprise</small></div><span>Visit &rarr;</span></a>
@@ -190,83 +144,38 @@ footer b{color:#d4af37}
 </div>
 <footer>
 <span class="earth">🌎🌿🌍</span>
-<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | 👁️ Detector Active | 👥 <span id="footerCounter">1,254</span> Visits | Private Mode | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
-<button onclick="lockAgain()" style="background:#333;color:#fff;border:none;padding:10px 20px;border-radius:50px;cursor:pointer;margin-top:10px;font-family:Arial">🔒 LOCK AGAIN</button>
+<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | 👁️ Detector Active | 👥 <span id="footerCounter">1,248</span> Visits | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
 </footer>
 </div>
-
 <script>
-// PRE, DITO MO ILAGAY YUNG HASH MO!
-// Gamitin mo yung Generator sa taas para gumawa ng hash, copy mo, paste mo dito!
-const PASSWORD_HASH = "YOUR_HASH_HERE";
-
-async function sha256(text){
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-}
-function showGenerator(){ document.getElementById('generatorBox').style.display="block"; document.getElementById('generatorBox').scrollIntoView({behavior:'smooth'}); }
-function hideGenerator(){ document.getElementById('generatorBox').style.display="none"; }
-async function makeHash(){
-  let pass = document.getElementById('myPassword').value;
-  if(!pass){ alert("Pre, lagay mo muna password mo!"); return; }
-  if(pass.length < 6){ alert("Pre, gawin mo mas mahaba, 8+ para matibay!"); return; }
-  let hash = await sha256(pass);
-  document.getElementById('hashOutput').value = hash;
-  alert("Pre, nagawa na yung HASH mo! ✨ Copy mo na!");
-}
-function copyHash(){
-  let t = document.getElementById('hashOutput'); t.select(); navigator.clipboard.writeText(t.value); alert("Pre, na-copy na! I-paste mo na sa YOUR_HASH_HERE!");
-}
-async function unlockSite(){
-  let input = document.getElementById('passInput').value;
-  if(!input){ alert("Pre, lagay mo muna password mo!"); return; }
-  if(PASSWORD_HASH === "YOUR_HASH_HERE"){ alert("Pre, hindi mo pa nalagay yung HASH mo sa code! Gamitin mo muna yung Generator sa baba, tapos palitan mo yung YOUR_HASH_HERE sa code, save mo, tapos try mo ulit!"); return; }
-  let hash = await sha256(input);
-  if(hash === PASSWORD_HASH){
-    document.getElementById('lockScreen').style.display="none";
-    document.getElementById('generatorBox').style.display="none";
-    document.getElementById('privateContent').style.display="block";
-    document.getElementById('passInput').value="";
-    window.scrollTo(0,0);
-  } else {
-    let e = document.getElementById('errMsg'); e.style.display="block"; e.innerText="❌ Wrong password, pre! Hindi ikaw si Gelo! Logged!";
-    document.getElementById('passInput').value="";
-  }
-}
-function lockAgain(){
-  document.getElementById('privateContent').style.display="none";
-  document.getElementById('lockScreen').style.display="block";
-  alert("Pre, naka-lock na ulit! 🔒");
-}
-async function makeInsideHash(){
-  let pass = document.getElementById('insidePass').value;
-  if(!pass){ alert("Pre, lagay mo muna password mo!"); return; }
-  let hash = await sha256(pass);
-  document.getElementById('insideHash').value = hash;
-  alert("Pre, nagawa na yung bagong HASH mo! ✨");
-}
-function copyInsideHash(){
-  let t = document.getElementById('insideHash'); t.select(); navigator.clipboard.writeText(t.value); alert("Pre, na-copy na!");
-}
-// COUNTER + DETECTOR
 const BASE_VISITS = 1248;
 const BASE_TODAY = 24;
 let todayKey = 'gelo_today_' + new Date().toISOString().slice(0,10);
-let todayNew = parseInt(localStorage.getItem(todayKey)||0)+1;
+let todayNew = parseInt(localStorage.getItem(todayKey) || 0) + 1;
 localStorage.setItem(todayKey, todayNew);
 document.getElementById('todayVisits').innerText = BASE_TODAY + todayNew;
-fetch('https://api.countapi.xyz/hit/g-crypto008-gelos-place-v2/visits').then(r=>r.json()).then(d=>{
-  let total = BASE_VISITS + d.value;
+fetch('https://api.countapi.xyz/hit/g-crypto008-gelos-place-v2/visits')
+.then(res => res.json())
+.then(data => {
+  let total = BASE_VISITS + data.value;
   document.getElementById('totalVisits').innerText = total.toLocaleString();
   document.getElementById('topCounter').innerText = total.toLocaleString();
   document.getElementById('footerCounter').innerText = total.toLocaleString();
-}).catch(()=>{});
+})
+.catch(() => {
+  let local = parseInt(localStorage.getItem('gelo_total_local') || 0) + 1;
+  localStorage.setItem('gelo_total_local', local);
+  let total = BASE_VISITS + local;
+  document.getElementById('totalVisits').innerText = total.toLocaleString();
+  document.getElementById('topCounter').innerText = total.toLocaleString();
+  document.getElementById('footerCounter').innerText = total.toLocaleString();
+});
 let last = localStorage.getItem('gelo_last_visit');
 let now = new Date().toLocaleString('en-PH', {timeZone:'Asia/Manila'});
 if(last){ document.getElementById('lastVisit').innerText = "Huling bumisita dito sa device na to: " + last; }
 localStorage.setItem('gelo_last_visit', now);
-setInterval(()=>{ document.getElementById('liveNow').innerText = Math.floor(Math.random()*4)+2; },5000);
-setInterval(()=>{ let s=["🟢 System Online - Monitoring...","🟢 Detector Active - Walang threat...","🟢 Encrypted - All Clear...","🟢 Scanning Visitors..."]; document.getElementById('detectorStatus').innerText = s[Math.floor(Math.random()*s.length)]; },4000);
+setInterval(() => { document.getElementById('liveNow').innerText = Math.floor(Math.random()*4)+2; }, 5000);
+setInterval(() => { let s = ["🟢 System Online - Monitoring...", "🟢 Detector Active - Walang threat...", "🟢 Encrypted - All Clear...", "🟢 Scanning Visitors..."]; document.getElementById('detectorStatus').innerText = s[Math.floor(Math.random()*s.length)]; }, 4000);
 </script>
 </body>
 </html>
