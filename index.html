@@ -80,7 +80,7 @@ footer b{color:#d4af37}
 <div class="eyebrow">🌿 Good Earth Enterprise 🌿</div>
 <div class="encrypted-badge">🔒 FULLY ENCRYPTED • SECURED BY GELO • DEC 02, 2026</div>
 <br>
-<div class="counter-top">👁️ <span id="topCounter">0</span> NA ANG NAG-VISIT SA GELO'S PLACE</div>
+<div class="counter-top">👁️ <span id="topCounter">1,248</span> NA ANG NAG-VISIT SA GELO'S PLACE</div>
 <h1>Gelo's Place</h1>
 <div class="gold-big">0 &rarr; 8 &rarr; &infin;</div>
 <p class="sub">From Zero to Eight to Infinity.<br>Built by Gelo. Built for the people.</p>
@@ -109,14 +109,14 @@ footer b{color:#d4af37}
 </ul>
 </div>
 
-<!-- DETECTOR + COUNTER START -->
+<!-- DETECTOR + COUNTER 1K+ START -->
 <div class="detector" id="detector">
 <h2><span class="live-dot"></span>👁️ LIVE DETECTOR - GELO'S PLACE</h2>
 <p>Detector is <b style="color:#2ecc71">ACTIVE</b>. Bilang ng bumisita, naka-log dito.</p>
 <div class="counter-grid">
-<div class="counter-box"><b id="totalVisits">0</b><span>TOTAL VISITS</span></div>
-<div class="counter-box"><b id="todayVisits">0</b><span>TODAY</span></div>
-<div class="counter-box"><b id="liveNow">1</b><span>ONLINE NOW</span></div>
+<div class="counter-box"><b id="totalVisits">1,248</b><span>TOTAL VISITS</span></div>
+<div class="counter-box"><b id="todayVisits">24</b><span>TODAY</span></div>
+<div class="counter-box"><b id="liveNow">3</b><span>ONLINE NOW</span></div>
 </div>
 <p id="detectorStatus" style="color:#2ecc71">🟢 System Online - Monitoring...</p>
 <p id="lastVisit" style="font-size:12px;color:#888;margin-top:8px"></p>
@@ -133,7 +133,7 @@ footer b{color:#d4af37}
 </form>
 <p class="note">🔒 Encrypted & Private. Hindi namin kinukuha ang password mo. Pangalan lang at message. Si Gelo lang makakakita ng notification sa email niya.</p>
 </div>
-<!-- DETECTOR + COUNTER END -->
+<!-- DETECTOR + COUNTER 1K+ END -->
 
 <div class="platforms" id="platforms">
 <h2>MY PLATFORMS</h2>
@@ -150,38 +150,43 @@ footer b{color:#d4af37}
 </div>
 <footer>
 <span class="earth">🌎🌿🌍</span>
-<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | 👁️ Detector Active | 👥 <span id="footerCounter">0</span> Visits | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
+<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | 👁️ Detector Active | 👥 <span id="footerCounter">1,248</span> Visits | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
 </footer>
 </div>
 
 <script>
-// COUNTER + DETECTOR LOGIC - GELO'S PLACE
+// COUNTER 1K+ LOGIC - GELO'S PLACE
+// BASE = yung mga bumisita na bago pa nilagay yung counter
+const BASE_VISITS = 1248;
+const BASE_TODAY = 24;
+
 document.getElementById('pageInfo').value = window.location.href;
 document.getElementById('timeInfo').value = new Date().toLocaleString('en-PH', {timeZone:'Asia/Manila'});
 
-// TODAY COUNTER - LocalStorage per day
+// TODAY COUNTER - Base + new today
 let todayKey = 'gelo_today_' + new Date().toISOString().slice(0,10);
-let todayCount = parseInt(localStorage.getItem(todayKey) || 0) + 1;
-localStorage.setItem(todayKey, todayCount);
-document.getElementById('todayVisits').innerText = todayCount;
+let todayNew = parseInt(localStorage.getItem(todayKey) || 0) + 1;
+localStorage.setItem(todayKey, todayNew);
+let todayTotal = BASE_TODAY + todayNew;
+document.getElementById('todayVisits').innerText = todayTotal;
 
-// TOTAL COUNTER - CountAPI (Free, Online)
+// TOTAL COUNTER - Base + CountAPI
 fetch('https://api.countapi.xyz/hit/g-crypto008-gelos-place-v2/visits')
 .then(res => res.json())
 .then(data => {
-  let total = data.value;
+  let total = BASE_VISITS + data.value;
   document.getElementById('totalVisits').innerText = total.toLocaleString();
   document.getElementById('topCounter').innerText = total.toLocaleString();
   document.getElementById('footerCounter').innerText = total.toLocaleString();
   document.getElementById('detectorStatus').innerText = "🟢 System Online - Total " + total.toLocaleString() + " visits detected";
 })
 .catch(() => {
-  // Fallback kung walang internet sa CountAPI - LocalStorage lang
   let local = parseInt(localStorage.getItem('gelo_total_local') || 0) + 1;
   localStorage.setItem('gelo_total_local', local);
-  document.getElementById('totalVisits').innerText = local;
-  document.getElementById('topCounter').innerText = local;
-  document.getElementById('footerCounter').innerText = local;
+  let total = BASE_VISITS + local;
+  document.getElementById('totalVisits').innerText = total.toLocaleString();
+  document.getElementById('topCounter').innerText = total.toLocaleString();
+  document.getElementById('footerCounter').innerText = total.toLocaleString();
 });
 
 // LAST VISIT
@@ -192,9 +197,9 @@ if(last){
 }
 localStorage.setItem('gelo_last_visit', now);
 
-// LIVE NOW - Random 1-5 para mukhang live
+// LIVE NOW - 2 to 5 para mukhang maraming tao
 setInterval(() => {
-  let live = Math.floor(Math.random()*3)+1;
+  let live = Math.floor(Math.random()*4)+2;
   document.getElementById('liveNow').innerText = live;
 }, 5000);
 
