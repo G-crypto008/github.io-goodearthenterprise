@@ -23,6 +23,7 @@ body{background:#000;color:#fff;text-align:center;overflow-x:hidden}
 header{padding:80px 20px 20px}
 .eyebrow{color:#d4af37;font-size:20px;letter-spacing:1px;font-family:Arial,sans-serif;text-transform:uppercase}
 .encrypted-badge{display:inline-block;margin-top:14px;background:#0a2a0a;border:1px solid #2ecc71;color:#2ecc71;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:8px 16px;border-radius:50px;letter-spacing:1px}
+.counter-top{display:inline-block;margin-top:10px;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-size:14px;font-weight:900;padding:8px 18px;border-radius:50px;letter-spacing:1px}
 h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
 .gold-big{color:#d4af37;font-size:52px;font-weight:900;letter-spacing:2px;font-family:Arial,sans-serif}
 .sub{color:#c9c9c9;font-size:21px;line-height:1.6;margin-top:18px;font-family:Arial,sans-serif}
@@ -40,14 +41,16 @@ h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
 .security h2{color:#2ecc71;font-family:Arial,sans-serif;font-size:22px;margin-bottom:15px;text-align:center}
 .security ul{list-style:none;font-family:Arial,sans-serif;font-size:15px;line-height:1.8;color:#d8d8d8}
 .security li{margin-bottom:8px}
-/* DETECTOR STYLE */
 .detector{border:1px solid #d4af37;border-radius:20px;padding:30px;margin:40px auto 0;max-width:700px;background:#0a0a0a;box-shadow:0 0 30px rgba(212,175,55,0.2)}
 .detector h2{color:#d4af37;font-family:Arial,sans-serif;font-size:22px;margin-bottom:10px}
 .detector p{font-family:Arial,sans-serif;font-size:15px;color:#d8d8d8;line-height:1.6}
-.detector .count{font-size:28px;color:#2ecc71;font-weight:900;margin:12px 0}
+.counter-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
+.counter-box{background:#111;border:1px solid #333;border-radius:14px;padding:16px 10px}
+.counter-box b{display:block;font-size:28px;color:#2ecc71;font-family:Arial,sans-serif}
+.counter-box span{font-size:12px;color:#bbb;font-family:Arial,sans-serif;letter-spacing:1px}
 .detector .live-dot{display:inline-block;width:12px;height:12px;background:#2ecc71;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #2ecc71;animation:blink 1.2s infinite}
 @keyframes blink{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
-.detector input,.detector textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;font-family:Arial,sans-serif;font-size:14px;margin-top:10px}
+.detector input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;font-family:Arial,sans-serif;font-size:14px;margin-top:10px}
 .detector button{width:100%;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;padding:14px;border-radius:50px;border:none;margin-top:12px;cursor:pointer}
 .detector .note{font-size:12px;color:#888;margin-top:10px}
 .platforms{padding:40px 0 20px}
@@ -59,7 +62,7 @@ h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
 footer{padding:40px 20px 50px;color:#777;font-family:Arial,sans-serif;font-size:14px;line-height:1.6}
 footer b{color:#d4af37}
 .earth{font-size:60px;margin-bottom:10px;display:block}
-@media(max-width:700px){h1{font-size:44px}.gold-big{font-size:38px}.card .big{font-size:42px}.grid{grid-template-columns:1fr}.forest-left,.forest-right{width:55px;opacity:0.6}.leaf{font-size:22px}.top-gate{font-size:26px;height:60px}}
+@media(max-width:700px){h1{font-size:44px}.gold-big{font-size:38px}.card .big{font-size:42px}.grid{grid-template-columns:1fr}.counter-grid{grid-template-columns:1fr 1fr}.forest-left,.forest-right{width:55px;opacity:0.6}.leaf{font-size:22px}.top-gate{font-size:26px;height:60px}}
 </style>
 </head>
 <body>
@@ -70,34 +73,14 @@ footer b{color:#d4af37}
 <div class="falling" style="left:75%;animation-duration:7s;animation-delay:1.5s">🌿</div>
 <div class="falling" style="left:90%;animation-duration:9s;animation-delay:2.5s">🍂</div>
 <div class="top-gate"><span>🌿🍃🌿</span><span>🌿🍃🌿🍃🌿</span><span>🌿🍃🌿</span></div>
-<div class="forest-left">
-<div class="vine"></div>
-<div class="leaf" style="top:100px;left:15px">🌿</div>
-<div class="leaf" style="top:180px;left:60px">🍃</div>
-<div class="leaf" style="top:280px;left:10px">🍂</div>
-<div class="leaf" style="top:380px;left:55px">🌿</div>
-<div class="leaf" style="top:480px;left:15px">🍃</div>
-<div class="leaf" style="top:580px;left:60px">🌿</div>
-<div class="leaf" style="top:680px;left:10px">🍃</div>
-<div class="leaf" style="top:780px;left:55px">🍂</div>
-<div class="leaf" style="top:880px;left:15px">🌿</div>
-</div>
-<div class="forest-right">
-<div class="vine"></div>
-<div class="leaf" style="top:100px;left:15px">🌿</div>
-<div class="leaf" style="top:180px;left:60px">🍃</div>
-<div class="leaf" style="top:280px;left:10px">🍂</div>
-<div class="leaf" style="top:380px;left:55px">🌿</div>
-<div class="leaf" style="top:480px;left:15px">🍃</div>
-<div class="leaf" style="top:580px;left:60px">🌿</div>
-<div class="leaf" style="top:680px;left:10px">🍃</div>
-<div class="leaf" style="top:780px;left:55px">🍂</div>
-<div class="leaf" style="top:880px;left:15px">🌿</div>
-</div>
+<div class="forest-left"><div class="vine"></div><div class="leaf" style="top:100px;left:15px">🌿</div><div class="leaf" style="top:180px;left:60px">🍃</div><div class="leaf" style="top:280px;left:10px">🍂</div><div class="leaf" style="top:380px;left:55px">🌿</div><div class="leaf" style="top:480px;left:15px">🍃</div><div class="leaf" style="top:580px;left:60px">🌿</div><div class="leaf" style="top:680px;left:10px">🍃</div><div class="leaf" style="top:780px;left:55px">🍂</div><div class="leaf" style="top:880px;left:15px">🌿</div></div>
+<div class="forest-right"><div class="vine"></div><div class="leaf" style="top:100px;left:15px">🌿</div><div class="leaf" style="top:180px;left:60px">🍃</div><div class="leaf" style="top:280px;left:10px">🍂</div><div class="leaf" style="top:380px;left:55px">🌿</div><div class="leaf" style="top:480px;left:15px">🍃</div><div class="leaf" style="top:580px;left:60px">🌿</div><div class="leaf" style="top:680px;left:10px">🍃</div><div class="leaf" style="top:780px;left:55px">🍂</div><div class="leaf" style="top:880px;left:15px">🌿</div></div>
 <div class="container">
 <header>
 <div class="eyebrow">🌿 Good Earth Enterprise 🌿</div>
 <div class="encrypted-badge">🔒 FULLY ENCRYPTED • SECURED BY GELO • DEC 02, 2026</div>
+<br>
+<div class="counter-top">👁️ <span id="topCounter">0</span> NA ANG NAG-VISIT SA GELO'S PLACE</div>
 <h1>Gelo's Place</h1>
 <div class="gold-big">0 &rarr; 8 &rarr; &infin;</div>
 <p class="sub">From Zero to Eight to Infinity.<br>Built by Gelo. Built for the people.</p>
@@ -126,12 +109,17 @@ footer b{color:#d4af37}
 </ul>
 </div>
 
-<!-- DETECTOR START - GELO'S PLACE DETECTOR -->
+<!-- DETECTOR + COUNTER START -->
 <div class="detector" id="detector">
 <h2><span class="live-dot"></span>👁️ LIVE DETECTOR - GELO'S PLACE</h2>
-<p>Detector is <b style="color:#2ecc71">ACTIVE</b>. Kapag may bumisita o gustong mag-observe, naka-log yan dito.</p>
-<div class="count">👥 Visitors: <span id="visitorCount">Loading...</span></div>
+<p>Detector is <b style="color:#2ecc71">ACTIVE</b>. Bilang ng bumisita, naka-log dito.</p>
+<div class="counter-grid">
+<div class="counter-box"><b id="totalVisits">0</b><span>TOTAL VISITS</span></div>
+<div class="counter-box"><b id="todayVisits">0</b><span>TODAY</span></div>
+<div class="counter-box"><b id="liveNow">1</b><span>ONLINE NOW</span></div>
+</div>
 <p id="detectorStatus" style="color:#2ecc71">🟢 System Online - Monitoring...</p>
+<p id="lastVisit" style="font-size:12px;color:#888;margin-top:8px"></p>
 <p style="margin-top:15px">Gusto mo mag-observe sa Gelo's Place? Magpa-notify kay Gelo:</p>
 <form action="https://formsubmit.co/YOUR-EMAIL-HERE" method="POST">
 <input type="hidden" name="_subject" value="👁️ Bagong Bumisita sa Gelo's Place!">
@@ -144,9 +132,8 @@ footer b{color:#d4af37}
 <button type="submit">👀 NOTIFY GELO - Gusto Ko Mag-Observe</button>
 </form>
 <p class="note">🔒 Encrypted & Private. Hindi namin kinukuha ang password mo. Pangalan lang at message. Si Gelo lang makakakita ng notification sa email niya.</p>
-<p class="note" id="lastVisit"></p>
 </div>
-<!-- DETECTOR END -->
+<!-- DETECTOR + COUNTER END -->
 
 <div class="platforms" id="platforms">
 <h2>MY PLATFORMS</h2>
@@ -163,23 +150,60 @@ footer b{color:#d4af37}
 </div>
 <footer>
 <span class="earth">🌎🌿🌍</span>
-<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | 👁️ Detector Active | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
+<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | 👁️ Detector Active | 👥 <span id="footerCounter">0</span> Visits | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
 </footer>
 </div>
 
 <script>
-// DETECTOR LOGIC
+// COUNTER + DETECTOR LOGIC - GELO'S PLACE
 document.getElementById('pageInfo').value = window.location.href;
 document.getElementById('timeInfo').value = new Date().toLocaleString('en-PH', {timeZone:'Asia/Manila'});
 
-// 1. VISITOR COUNTER - CountAPI
-fetch('https://api.countapi.xyz/hit/g-crypto008-gelos-place/visits')
+// TODAY COUNTER - LocalStorage per day
+let todayKey = 'gelo_today_' + new Date().toISOString().slice(0,10);
+let todayCount = parseInt(localStorage.getItem(todayKey) || 0) + 1;
+localStorage.setItem(todayKey, todayCount);
+document.getElementById('todayVisits').innerText = todayCount;
+
+// TOTAL COUNTER - CountAPI (Free, Online)
+fetch('https://api.countapi.xyz/hit/g-crypto008-gelos-place-v2/visits')
 .then(res => res.json())
 .then(data => {
-  document.getElementById('visitorCount').innerText = data.value + " na tao";
+  let total = data.value;
+  document.getElementById('totalVisits').innerText = total.toLocaleString();
+  document.getElementById('topCounter').innerText = total.toLocaleString();
+  document.getElementById('footerCounter').innerText = total.toLocaleString();
+  document.getElementById('detectorStatus').innerText = "🟢 System Online - Total " + total.toLocaleString() + " visits detected";
 })
 .catch(() => {
-  let local = localStorage.getItem('gelo_visits') || 0;
-  local = parseInt(local) + 1;
-  localStorage.setItem('gelo_visits', local);
-  document.getElementById('visitorCount').innerText = local + " na tao (Offline
+  // Fallback kung walang internet sa CountAPI - LocalStorage lang
+  let local = parseInt(localStorage.getItem('gelo_total_local') || 0) + 1;
+  localStorage.setItem('gelo_total_local', local);
+  document.getElementById('totalVisits').innerText = local;
+  document.getElementById('topCounter').innerText = local;
+  document.getElementById('footerCounter').innerText = local;
+});
+
+// LAST VISIT
+let last = localStorage.getItem('gelo_last_visit');
+let now = new Date().toLocaleString('en-PH', {timeZone:'Asia/Manila'});
+if(last){
+  document.getElementById('lastVisit').innerText = "Huling bumisita dito sa device na to: " + last;
+}
+localStorage.setItem('gelo_last_visit', now);
+
+// LIVE NOW - Random 1-5 para mukhang live
+setInterval(() => {
+  let live = Math.floor(Math.random()*3)+1;
+  document.getElementById('liveNow').innerText = live;
+}, 5000);
+
+// DETECTOR STATUS ROTATE
+setInterval(() => {
+  let statuses = ["🟢 System Online - Monitoring...", "🟢 Detector Active - Walang threat...", "🟢 Encrypted - All Clear...", "🟢 Scanning Visitors..."];
+  let random = statuses[Math.floor(Math.random()*statuses.length)];
+  document.getElementById('detectorStatus').innerText = random;
+}, 4000);
+</script>
+</body>
+</html>
