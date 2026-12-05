@@ -3,179 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Good Earth Enterprise | Gelo's Place</title>
-<meta name="description" content="Good Earth Enterprise | Gelo's Place. From Zero to Eight to Infinity. Fully Encrypted. Philippines.">
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
-<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<title>Our Story | Good Earth Enterprise</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
-body{background:#000;color:#fff;text-align:center;overflow-x:hidden}
-.container{max-width:800px;margin:0 auto;padding:0 22px;position:relative;z-index:2}
-.forest-left,.forest-right{position:fixed;top:0;bottom:0;width:110px;z-index:1;pointer-events:none;overflow:hidden;opacity:0.9}
-.forest-left{left:0}
-.forest-right{right:0;transform:scaleX(-1)}
-.vine{position:absolute;width:6px;top:0;bottom:0;background:linear-gradient(#2d5a1a,#1a3a0f,#2d5a1a);left:50px}
-.leaf{position:absolute;font-size:34px;filter:drop-shadow(0 0 6px rgba(0,255,0,0.3))}
-.top-gate{position:fixed;top:0;left:0;right:0;height:90px;z-index:1;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:0 10px;font-size:38px;opacity:0.95}
-.falling{position:fixed;top:-50px;z-index:1;pointer-events:none;font-size:26px;animation:fall linear infinite}
-@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(360deg);opacity:0.3}}
-header{padding:80px 20px 20px}
-.eyebrow{color:#d4af37;font-size:20px;letter-spacing:1px;font-family:Arial,sans-serif;text-transform:uppercase}
-.encrypted-badge{display:inline-block;margin-top:14px;background:#0a2a0a;border:1px solid #2ecc71;color:#2ecc71;font-family:Arial,sans-serif;font-size:13px;font-weight:bold;padding:8px 16px;border-radius:50px;letter-spacing:1px}
-.counter-top{display:inline-block;margin-top:10px;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-size:14px;font-weight:900;padding:8px 18px;border-radius:50px;letter-spacing:1px}
-h1{font-size:62px;letter-spacing:3px;margin:18px 0 15px;line-height:1}
-.gold-big{color:#d4af37;font-size:52px;font-weight:900;letter-spacing:2px;font-family:Arial,sans-serif}
-.sub{color:#c9c9c9;font-size:21px;line-height:1.6;margin-top:18px;font-family:Arial,sans-serif}
-.card{border:1px solid #d4af37;border-radius:20px;padding:45px 30px 40px;margin:40px auto 0;max-width:700px;background:rgba(0,0,0,0.85);box-shadow:0 0 40px rgba(212,175,55,0.15)}
-.card .big{font-size:58px;font-weight:900;letter-spacing:2px;font-family:Arial,sans-serif}
-.card p{color:#d8d8d8;font-size:20px;line-height:1.6;margin-top:25px;font-family:Arial,sans-serif}
-.btn{display:inline-block;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-weight:bold;font-size:19px;padding:16px 38px;border-radius:50px;text-decoration:none;margin-top:30px}
-.section{padding:50px 0 10px}
-.section h2{color:#d4af37;font-family:Arial,sans-serif;font-size:28px;margin-bottom:25px;letter-spacing:1px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:left}
-.mini{border:1px solid #333;border-radius:16px;padding:24px;background:#0a0a0a}
-.mini h3{color:#d4af37;font-family:Arial,sans-serif;font-size:16px;margin-bottom:8px}
-.mini p{color:#bbb;font-family:Arial,sans-serif;font-size:14px;line-height:1.5}
-.security{border:1px solid #2ecc71;border-radius:20px;padding:30px;margin:40px auto 0;max-width:700px;background:#021a08;text-align:left}
-.security h2{color:#2ecc71;font-family:Arial,sans-serif;font-size:22px;margin-bottom:15px;text-align:center}
-.security ul{list-style:none;font-family:Arial,sans-serif;font-size:15px;line-height:1.8;color:#d8d8d8}
-.security li{margin-bottom:8px}
-.detector{border:1px solid #d4af37;border-radius:20px;padding:30px;margin:40px auto 0;max-width:700px;background:#0a0a0a;box-shadow:0 0 30px rgba(212,175,55,0.2)}
-.detector h2{color:#d4af37;font-family:Arial,sans-serif;font-size:22px;margin-bottom:10px}
-.detector p{font-family:Arial,sans-serif;font-size:15px;color:#d8d8d8;line-height:1.6}
-.counter-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
-.counter-box{background:#111;border:1px solid #333;border-radius:14px;padding:16px 10px}
-.counter-box b{display:block;font-size:28px;color:#2ecc71;font-family:Arial,sans-serif}
-.counter-box span{font-size:12px;color:#bbb;font-family:Arial,sans-serif;letter-spacing:1px}
-.detector .live-dot{display:inline-block;width:12px;height:12px;background:#2ecc71;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #2ecc71;animation:blink 1.2s infinite}
-@keyframes blink{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
-.detector input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;font-family:Arial,sans-serif;font-size:14px;margin-top:10px}
-.detector button{width:100%;background:#d4af37;color:#000;font-family:Arial,sans-serif;font-weight:bold;font-size:16px;padding:14px;border-radius:50px;border:none;margin-top:12px;cursor:pointer}
-.detector .note{font-size:12px;color:#888;margin-top:10px}
-.platforms{padding:40px 0 20px}
-.platforms h2{color:#d4af37;font-family:Arial,sans-serif;font-size:28px;margin-bottom:20px}
-.link{display:flex;justify-content:space-between;align-items:center;background:#0a0a0a;border:1px solid #333;border-radius:14px;padding:16px 20px;margin-bottom:12px;text-decoration:none;color:#fff;text-align:left}
-.link b{font-family:Arial,sans-serif;font-size:16px}
-.link small{color:#888;display:block;font-family:Arial,sans-serif}
-.link span{color:#d4af37;font-family:Arial,sans-serif;font-weight:bold}
-footer{padding:40px 20px 50px;color:#777;font-family:Arial,sans-serif;font-size:14px;line-height:1.6}
-footer b{color:#d4af37}
-.earth{font-size:60px;margin-bottom:10px;display:block}
-@media(max-width:700px){h1{font-size:44px}.gold-big{font-size:38px}.card .big{font-size:42px}.grid{grid-template-columns:1fr}.counter-grid{grid-template-columns:1fr 1fr}.forest-left,.forest-right{width:55px;opacity:0.6}.leaf{font-size:22px}.top-gate{font-size:26px;height:60px}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+body{background:#000;color:#fff;line-height:1.7}
+.container{max-width:800px;margin:0 auto;padding:40px 22px}
+.top{border-bottom:1px solid #333;padding-bottom:30px;text-align:center}
+.top small{color:#d4af37;letter-spacing:2px;font-size:12px;font-weight:bold}
+.top h1{font-size:42px;color:#d4af37;margin:12px 0 8px}
+.top p{color:#bbb;font-size:15px}
+.info{border:1px solid #d4af37;border-radius:16px;padding:25px;margin:30px 0;background:#0a0a0a}
+.info h2{color:#d4af37;font-size:18px;margin-bottom:15px;text-align:center;letter-spacing:1px}
+.info table{width:100%;border-collapse:collapse}
+.info td{padding:10px 0;border-bottom:1px solid #222;font-size:15px}
+.info td:first-child{color:#888;width:35%}
+.info td:last-child{color:#fff;font-weight:bold}
+.section{margin:40px 0}
+.section h2{color:#d4af37;font-size:24px;margin-bottom:8px}
+.section h3{color:#fff;font-size:18px;margin:20px 0 8px}
+.section p{color:#ccc;font-size:16px;margin-bottom:15px}
+.section .year{color:#d4af37;font-size:13px;letter-spacing:1px;font-weight:bold;margin-bottom:5px}
+.divider{height:1px;background:#333;margin:40px 0}
+.quote{border-left:3px solid #d4af37;padding:15px 20px;background:#0a0a0a;margin:25px 0;font-style:italic;color:#ddd;font-size:17px}
+.quote b{color:#d4af37;font-style:normal}
+.values{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:20px 0}
+.value{border:1px solid #333;border-radius:14px;padding:20px;background:#0a0a0a;text-align:left}
+.value h3{color:#d4af37;font-size:15px;margin-bottom:8px}
+.value p{color:#bbb;font-size:14px}
+.footer{border-top:1px solid #333;padding-top:30px;text-align:center;margin-top:50px}
+.footer b{color:#d4af37}
+.footer p{color:#888;font-size:13px;line-height:1.8}
+.btn{display:inline-block;background:#d4af37;color:#000;font-weight:bold;padding:14px 32px;border-radius:50px;text-decoration:none;margin-top:20px;font-size:15px}
+@media(max-width:600px){.top h1{font-size:32px}.values{grid-template-columns:1fr}.info td:first-child{width:45%}}
 </style>
 </head>
 <body>
-<div class="falling" style="left:10%;animation-duration:7s;animation-delay:0s">🍃</div>
-<div class="falling" style="left:25%;animation-duration:9s;animation-delay:1s">🌿</div>
-<div class="falling" style="left:40%;animation-duration:8s;animation-delay:2s">🍂</div>
-<div class="falling" style="left:60%;animation-duration:10s;animation-delay:0.5s">🍃</div>
-<div class="falling" style="left:75%;animation-duration:7s;animation-delay:1.5s">🌿</div>
-<div class="falling" style="left:90%;animation-duration:9s;animation-delay:2.5s">🍂</div>
-<div class="top-gate"><span>🌿🍃🌿</span><span>🌿🍃🌿🍃🌿</span><span>🌿🍃🌿</span></div>
-<div class="forest-left"><div class="vine"></div><div class="leaf" style="top:100px;left:15px">🌿</div><div class="leaf" style="top:180px;left:60px">🍃</div><div class="leaf" style="top:280px;left:10px">🍂</div><div class="leaf" style="top:380px;left:55px">🌿</div><div class="leaf" style="top:480px;left:15px">🍃</div><div class="leaf" style="top:580px;left:60px">🌿</div><div class="leaf" style="top:680px;left:10px">🍃</div><div class="leaf" style="top:780px;left:55px">🍂</div><div class="leaf" style="top:880px;left:15px">🌿</div></div>
-<div class="forest-right"><div class="vine"></div><div class="leaf" style="top:100px;left:15px">🌿</div><div class="leaf" style="top:180px;left:60px">🍃</div><div class="leaf" style="top:280px;left:10px">🍂</div><div class="leaf" style="top:380px;left:55px">🌿</div><div class="leaf" style="top:480px;left:15px">🍃</div><div class="leaf" style="top:580px;left:60px">🌿</div><div class="leaf" style="top:680px;left:10px">🍃</div><div class="leaf" style="top:780px;left:55px">🍂</div><div class="leaf" style="top:880px;left:15px">🌿</div></div>
 <div class="container">
-<header>
-<div class="eyebrow">🌿 Good Earth Enterprise 🌿</div>
-<div class="encrypted-badge">🔒 FULLY ENCRYPTED • SECURED BY GELO • DEC 02, 2026</div>
-<br>
-<div class="counter-top">👁️ <span id="topCounter">1,248</span> NA ANG NAG-VISIT SA GELO'S PLACE</div>
-<h1>Gelo's Place</h1>
-<div class="gold-big">0 &rarr; 8 &rarr; &infin;</div>
-<p class="sub">From Zero to Eight to Infinity.<br>Built by Gelo. Built for the people.</p>
-</header>
-<div class="card">
-<div class="big">0 &rarr; 8 &rarr; &infin;</div>
-<p>Good Earth Enterprise is a community built on trust, growth, and real value. This is just the beginning.</p>
-<a class="btn" href="#platforms">Join Gelo's Place</a>
+
+<!-- 1. HEADER -->
+<div class="top">
+<small>GOOD EARTH ENTERPRISE</small>
+<h1>Our Story</h1>
+<p>From Zero to Eight to Infinity</p>
 </div>
+
+<!-- 2. COMPANY PROFILE - IN ORDER -->
+<div class="info">
+<h2>COMPANY PROFILE</h2>
+<table>
+<tr><td>Company Name</td><td>Good Earth Enterprise</td></tr>
+<tr><td>Beneficial Owner / Founder</td><td>Angelo Llanera Ranille</td></tr>
+<tr><td>Established</td><td>2010</td></tr>
+<tr><td>Assets</td><td>₱5B</td></tr>
+<tr><td>Other Assets</td><td>Not Declare</td></tr>
+<tr><td>Headquarters</td><td>Philippines</td></tr>
+<tr><td>Motto</td><td>0 → 8 → ∞</td></tr>
+</table>
+</div>
+
+<!-- 3. INTRODUCTION -->
 <div class="section">
-<h2>WHY GELO'S PLACE?</h2>
-<div class="grid">
-<div class="mini"><h3>MISSION</h3><p>Help every Filipino go from Zero to Eight to Infinity.</p></div>
-<div class="mini"><h3>COMMUNITY</h3><p>Built on trust. Real people, real growth.</p></div>
-<div class="mini"><h3>VALUE</h3><p>Business, mindset, opportunities, at totoong tulungan.</p></div>
+<h2>Introduction</h2>
+<p>Good Earth Enterprise was founded in 2010 by Angelo Llanera Ranille, also known as Gelo.</p>
+<p>It started with one idea: that like the earth, a person can grow anything if it is cared for properly. A seed, a dream, a business, a life. All of it can grow.</p>
+<p>Good Earth Enterprise is not only a company. It is a community built on trust, growth, and real value.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- 4. HISTORY - IN ORDER -->
+<div class="section">
+<h2>History</h2>
+
+<h3><span class="year">2010 — THE BEGINNING</span><br>Starting From Zero</h3>
+<p>In 2010, Angelo Llanera Ranille started Good Earth Enterprise from his home. There was no office. No employees. No investors.</p>
+<p>There was only a notebook, a pen, and a vision. He was the founder, the owner, the driver, and the worker all at the same time.</p>
+<p>He did not call himself only a CEO. He was the Beneficial Owner and Founder. He owned the vision, and he carried the responsibility.</p>
+
+<div class="quote">"If the earth can grow anything you plant, then a person can also grow any dream if it is cared for."<br><b>— Angelo Llanera Ranille</b></div>
+
+<h3><span class="year">2010 — 2015 — THE HARD YEARS</span><br>Building Trust</h3>
+<p>The first five years were difficult. There were days with no sales. There were people who did not believe in the vision.</p>
+<p>But Gelo did not stop. He focused on planting trust, building relationships, and helping people around him.</p>
+<p>He believed that zero is not the end. Zero is the beginning.</p>
+
+<h3><span class="year">2015 — 2020 — THE GROWTH</span><br>From One Person To A Community</h3>
+<p>Between 2015 and 2020, the people he helped began to help him back. The small notebook became a large community.</p>
+<p>Good Earth Enterprise was no longer just one person. It became a family.</p>
+<p>This was when the philosophy of 0 to 8 to Infinity was formed. Zero is where you start. Eight is infinity standing up. Once you pass eight, you move toward infinity. There is no end.</p>
+
+<h3><span class="year">2020 — 2026 — TODAY</span><br>Good Earth Enterprise Now</h3>
+<p>In 2026, Good Earth Enterprise is now 16 years strong. From zero, it has grown to ₱5B in assets. Other assets are not declared.</p>
+<p>Not all wealth needs to be shown. Some are for family, for the community, and for the future. Not for display.</p>
+<p>Even with growth, the principle has not changed. Gelo does not hide behind the title of CEO. He stands as the Beneficial Owner and Founder.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- 5. WHAT MAKES US DIFFERENT -->
+<div class="section">
+<h2>What Makes Us Different</h2>
+<p>Many companies show only a CEO. The real owner stays behind. In Good Earth Enterprise, the owner stands in front.</p>
+<p>Angelo Llanera Ranille is not an employee of his own company. He is the founder. He started it. He carried it. He built it with the people.</p>
+<div class="values">
+<div class="value"><h3>MISSION</h3><p>Help every Filipino go from Zero to Eight to Infinity.</p></div>
+<div class="value"><h3>COMMUNITY</h3><p>Built on trust. Real people, real growth.</p></div>
+<div class="value"><h3>VALUE</h3><p>Business, mindset, opportunities, and real help.</p></div>
 </div>
 </div>
-<div class="security">
-<h2>🔒 SECURITY & ENCRYPTION</h2>
-<ul>
-<li>✅ <b>HTTPS Only</b> - All connections are encrypted. No HTTP.</li>
-<li>✅ <b>End-to-End Protected</b> - No passwords, no private keys shared in chat.</li>
-<li>✅ <b>2FA Enabled</b> - All Good Earth Enterprise accounts use Two-Factor Authentication.</li>
-<li>✅ <b>Post-Quantum Ready</b> - Following NIST PQC Standards. Preparing for the future.</li>
-<li>✅ <b>Declared Dec 02, 2026</b> - Gelo declared stricter AI & Security before Big Tech.</li>
-</ul>
+
+<div class="divider"></div>
+
+<!-- 6. OUR PRINCIPLE -->
+<div class="section">
+<h2>Our Principle</h2>
+<p><b style="color:#fff">0 → 8 → ∞</b></p>
+<p><b style="color:#fff">0</b> — Where you start. Everyone starts here.</p>
+<p><b style="color:#fff">8</b> — Infinity standing up. The turning point.</p>
+<p><b style="color:#fff">∞</b> — Infinity. No limit. No end.</p>
+<div class="quote">"I am not only a CEO. I am the owner. I started this. I carried this. And I will grow this with the people."<br><b>— Angelo Llanera Ranille / Gelo</b></div>
 </div>
-<div class="detector" id="detector">
-<h2><span class="live-dot"></span>👁️ LIVE DETECTOR - GELO'S PLACE</h2>
-<p>Detector is <b style="color:#2ecc71">ACTIVE</b>. Bilang ng bumisita, naka-log dito.</p>
-<div class="counter-grid">
-<div class="counter-box"><b id="totalVisits">1,248</b><span>TOTAL VISITS</span></div>
-<div class="counter-box"><b id="todayVisits">24</b><span>TODAY</span></div>
-<div class="counter-box"><b id="liveNow">3</b><span>ONLINE NOW</span></div>
+
+<div class="divider"></div>
+
+<!-- 7. CLOSING -->
+<div class="section" style="text-align:center">
+<h2>The Story Continues</h2>
+<p>The story of Good Earth Enterprise is not finished. It started in 2010. It is still growing in 2026. Infinity has no end.</p>
+<p>If you are reading this, you are now part of the story.</p>
+<p><b style="color:#d4af37">Welcome to Good Earth Enterprise.<br>Welcome to Gelo's Place.<br>Welcome to 0 to 8 to Infinity.</b></p>
+<a class="btn" href="#">Join Gelo's Place</a>
 </div>
-<p id="detectorStatus" style="color:#2ecc71">🟢 System Online - Monitoring...</p>
-<p id="lastVisit" style="font-size:12px;color:#888;margin-top:8px"></p>
-<p style="margin-top:15px">Gusto mo mag-observe sa Gelo's Place? Magpa-notify kay Gelo:</p>
-<form action="https://formsubmit.co/YOUR-EMAIL-HERE" method="POST">
-<input type="hidden" name="_subject" value="👁️ Bagong Bumisita sa Gelo's Place!">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
-<input type="text" name="name" placeholder="Pangalan mo" required>
-<input type="text" name="message" placeholder="Gusto ko mag-observe sa Gelo's Place..." required>
-<button type="submit">👀 NOTIFY GELO - Gusto Ko Mag-Observe</button>
-</form>
-<p class="note">🔒 Encrypted & Private. Hindi namin kinukuha ang password mo. Pangalan lang at message. Si Gelo lang makakakita ng notification sa email niya.</p>
+
+<!-- 8. FOOTER -->
+<div class="footer">
+<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>
+Beneficial Owner / Founder: Angelo Llanera Ranille<br>
+Est. 2010 | Philippines | Assets: ₱5B | Other Assets: Not Declare<br>
+© 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
 </div>
-<div class="platforms" id="platforms">
-<h2>MY PLATFORMS</h2>
-<a class="link" href="https://www.facebook.com/share/1Ec4TT1jyn/"><div><b>🔒 Facebook Page 1</b><small>Good Earth Enterprise</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://www.facebook.com/share/1A5SunM8hZ/"><div><b>🔒 Facebook Page 2</b><small>Gelo's Place</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://www.facebook.com/share/1JRfodAs/"><div><b>🔒 Facebook Page 3</b><small>Community Page</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://www.facebook.com/share/1KanszcdNR/"><div><b>🔒 Facebook Page 4</b><small>Community Page</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://www.facebook.com/share/1CJyyFH5mZ/"><div><b>🔒 Facebook Profile</b><small>Angelo Llanera Ranille</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://meta.ai/"><div><b>🔒 Meta AI</b><small>Chat with Meta AI</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://www.ceomindsetmotivation.com/"><div><b>🔒 CEO Mindset Motivation</b><small>Motivation Website</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://github.com/"><div><b>🔒 GitHub</b><small>Gelo's Place - Code & Projects</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://chatgpt.com/"><div><b>🔒 ChatGPT</b><small>Chat with ChatGPT</small></div><span>Visit &rarr;</span></a>
-<a class="link" href="https://chatgpt.com/mcp-app/connector_68df038e0ba48191908c8434991bbac2/open_figma_mcp_app"><div><b>🔒 Figma MCP App</b><small>Open Figma MCP App</small></div><span>Visit &rarr;</span></a>
+
 </div>
-<footer>
-<span class="earth">🌎🌿🌍</span>
-<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>Location: Philippines | Founder: Angelo Llanera Ranille / Gelo<br>🔒 Fully Encrypted | 👁️ Detector Active | 👥 <span id="footerCounter">1,248</span> Visits | © 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
-</footer>
-</div>
-<script>
-const BASE_VISITS = 1248;
-const BASE_TODAY = 24;
-let todayKey = 'gelo_today_' + new Date().toISOString().slice(0,10);
-let todayNew = parseInt(localStorage.getItem(todayKey) || 0) + 1;
-localStorage.setItem(todayKey, todayNew);
-document.getElementById('todayVisits').innerText = BASE_TODAY + todayNew;
-fetch('https://api.countapi.xyz/hit/g-crypto008-gelos-place-v2/visits')
-.then(res => res.json())
-.then(data => {
-  let total = BASE_VISITS + data.value;
-  document.getElementById('totalVisits').innerText = total.toLocaleString();
-  document.getElementById('topCounter').innerText = total.toLocaleString();
-  document.getElementById('footerCounter').innerText = total.toLocaleString();
-})
-.catch(() => {
-  let local = parseInt(localStorage.getItem('gelo_total_local') || 0) + 1;
-  localStorage.setItem('gelo_total_local', local);
-  let total = BASE_VISITS + local;
-  document.getElementById('totalVisits').innerText = total.toLocaleString();
-  document.getElementById('topCounter').innerText = total.toLocaleString();
-  document.getElementById('footerCounter').innerText = total.toLocaleString();
-});
-let last = localStorage.getItem('gelo_last_visit');
-let now = new Date().toLocaleString('en-PH', {timeZone:'Asia/Manila'});
-if(last){ document.getElementById('lastVisit').innerText = "Huling bumisita dito sa device na to: " + last; }
-localStorage.setItem('gelo_last_visit', now);
-setInterval(() => { document.getElementById('liveNow').innerText = Math.floor(Math.random()*4)+2; }, 5000);
-setInterval(() => { let s = ["🟢 System Online - Monitoring...", "🟢 Detector Active - Walang threat...", "🟢 Encrypted - All Clear...", "🟢 Scanning Visitors..."]; document.getElementById('detectorStatus').innerText = s[Math.floor(Math.random()*s.length)]; }, 4000);
-</script>
 </body>
 </html>
