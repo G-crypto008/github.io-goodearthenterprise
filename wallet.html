@@ -1,1 +1,193 @@
-https://g-crypto008.github.io/github.io-goodearthenterprise/wallet.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G-Crypto008 Universe Wallet | Good Earth Enterprise</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+body{background:#000;color:#fff;line-height:1.6}
+.container{max-width:700px;margin:0 auto;padding:40px 22px}
+.top{text-align:center;border-bottom:1px solid #333;padding-bottom:30px}
+.top small{color:#d4af37;letter-spacing:2px;font-size:12px;font-weight:bold}
+.top h1{font-size:38px;color:#d4af37;margin:12px 0 8px}
+.top p{color:#bbb;font-size:14px}
+.profile{border:1px solid #d4af37;border-radius:16px;padding:25px;margin:30px 0;background:#0a0a0a}
+.profile h2{color:#d4af37;font-size:16px;margin-bottom:15px;text-align:center;letter-spacing:1px}
+.profile table{width:100%;border-collapse:collapse}
+.profile td{padding:10px 0;border-bottom:1px solid #222;font-size:15px}
+.profile td:first-child{color:#888;width:38%}
+.profile td:last-child{color:#fff;font-weight:bold}
+.total{border:1px solid #2ecc71;border-radius:16px;padding:25px;margin:30px 0;background:#021a08;text-align:center}
+.total small{color:#bbb;letter-spacing:1px;font-size:12px}
+.total .value{font-size:48px;font-weight:900;color:#2ecc71;margin:10px 0}
+.total p{color:#bbb;font-size:13px}
+.section{margin:35px 0}
+.section h2{color:#d4af37;font-size:20px;margin-bottom:15px}
+.card{border:1px solid #333;border-radius:16px;padding:20px;margin-bottom:15px;background:#0a0a0a;text-align:left}
+.card h3{color:#d4af37;font-size:15px;margin-bottom:8px}
+.card p{color:#bbb;font-size:14px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;margin-top:8px;font-size:14px}
+button{padding:12px 22px;border-radius:50px;border:none;cursor:pointer;font-weight:bold;font-size:14px;margin-top:10px}
+.btn-gold{background:#d4af37;color:#000}
+.btn-green{background:#2ecc71;color:#000}
+.btn-gray{background:#333;color:#fff}
+.coin{display:flex;justify-content:space-between;align-items:center;border:1px solid #333;border-radius:14px;padding:15px;margin-bottom:10px;background:#111;text-align:left}
+.coin b{font-size:15px}
+.coin small{color:#bbb;display:block}
+.coin .price{color:#2ecc71;font-weight:bold;text-align:right}
+.qr{text-align:center;border:1px solid #d4af37;border-radius:16px;padding:25px;background:#0a0a0a;margin:30px 0}
+.qr img{width:170px;height:170px;background:#fff;padding:10px;border-radius:10px;margin:12px 0}
+.footer{border-top:1px solid #333;padding-top:25px;text-align:center;margin-top:40px}
+.footer p{color:#888;font-size:12px;line-height:1.8}
+.footer b{color:#d4af37}
+@media(max-width:600px){.top h1{font-size:30px}.total .value{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- 1. HEADER -->
+<div class="top">
+<small>GOOD EARTH ENTERPRISE</small>
+<h1>G-Crypto008<br>Universe Wallet</h1>
+<p>From Zero to Eight to Infinity</p>
+</div>
+
+<!-- 2. WALLET PROFILE - IN ORDER -->
+<div class="profile">
+<h2>WALLET PROFILE</h2>
+<table>
+<tr><td>Wallet Name</td><td>G-Crypto008 Universe Wallet</td></tr>
+<tr><td>Beneficial Owner / Founder</td><td>Angelo Llanera Ranille</td></tr>
+<tr><td>Company</td><td>Good Earth Enterprise</td></tr>
+<tr><td>Established</td><td>2010</td></tr>
+<tr><td>Wallet Address</td><td>GCD08GeloGoodEarthEnterprise008Infinity</td></tr>
+<tr><td>Status</td><td>Active</td></tr>
+</table>
+</div>
+
+<!-- 3. TOTAL VALUE -->
+<div class="total">
+<small>TOTAL VALUE</small>
+<div class="value" id="totalValue">$934.00</div>
+<p><span id="totalCoins">9,001.002</span> Coins • <span id="coinCount">3</span> Coins • Secured by Gelo</p>
+</div>
+
+<!-- 4. WALLET ADDRESS -->
+<div class="section">
+<h2>1. Wallet Address</h2>
+<div class="card">
+<h3>MY ADDRESS</h3>
+<p id="walletAddress">GCD08GeloGoodEarthEnterprise008Infinity</p>
+<button class="btn-gold" onclick="copyAddress()">Copy Address</button>
+<button class="btn-green" onclick="alert('QR Downloaded')">Download QR</button>
+</div>
+</div>
+
+<!-- 5. MY COINS -->
+<div class="section">
+<h2>2. My Coins</h2>
+<div id="coinsList"></div>
+</div>
+
+<!-- 6. ADD COIN -->
+<div class="section">
+<h2>3. Add Coin</h2>
+<div class="card">
+<h3>ADD NEW COIN</h3>
+<input id="coinName" placeholder="Coin Name - Example: Gelo Coin">
+<input id="coinSymbol" placeholder="Symbol - Example: GELO">
+<input id="coinAmount" type="number" placeholder="Amount - Example: 1000">
+<input id="coinPrice" type="number" step="0.0001" placeholder="Price Per Coin in $ - Example: 0.10">
+<button class="btn-gold" style="width:100%" onclick="addCoin()">Add Coin To Wallet</button>
+</div>
+</div>
+
+<!-- 7. QR CODE -->
+<div class="qr">
+<h2 style="color:#d4af37;font-size:18px">4. My QR Code</h2>
+<p style="color:#bbb;font-size:13px">Scan to send to Gelo</p>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=GCD08GeloGoodEarthEnterprise008Infinity" alt="QR Code">
+<br><button class="btn-gold" onclick="copyAddress()">Copy Address</button>
+</div>
+
+<!-- 8. SCAN QR -->
+<div class="section">
+<h2>5. Scan QR Code</h2>
+<div class="card">
+<h3>SCAN TO SEND</h3>
+<p>Scan the QR code of another wallet to send coins.</p>
+<button class="btn-gold" style="width:100%" onclick="alert('Scanner opening... Please allow camera.')">Open Scanner</button>
+</div>
+</div>
+
+<!-- 9. SECURITY -->
+<div class="section">
+<h2>6. Security</h2>
+<div class="card" style="border-color:#2ecc71;background:#021a08">
+<h3 style="color:#2ecc71">PROTECTED BY GELO</h3>
+<p>• HTTPS Only<br>• 2FA Enabled<br>• No Private Keys Shared In Chat<br>• Beneficial Owner: Angelo Llanera Ranille<br>• Est. 2010 | Good Earth Enterprise</p>
+</div>
+</div>
+
+<!-- 10. FOOTER -->
+<div class="footer">
+<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br>
+Beneficial Owner / Founder: Angelo Llanera Ranille<br>
+Est. 2010 | Philippines | Assets: ₱5B | Other Assets: Not Declare<br>
+© 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
+</div>
+
+</div>
+
+<script>
+let myCoins = [
+  { name: "G-Crypto008", symbol: "GC008", amount: 8000, price: 0.08 },
+  { name: "Bitcoin", symbol: "BTC", amount: 0.002, price: 97000 },
+  { name: "Gelo Coin", symbol: "GELO", amount: 1000, price: 0.10 }
+];
+
+function renderCoins(){
+  let list = document.getElementById('coinsList');
+  list.innerHTML = "";
+  let total = 0; let totalAmount = 0;
+  myCoins.forEach((c,i)=>{
+    let value = c.amount * c.price; total += value; totalAmount += c.amount;
+    list.innerHTML += `<div class="coin"><div><b>${c.name} (${c.symbol})</b><small>${c.amount.toLocaleString()} coins x $${c.price}</small></div><div class="price">$${value.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}<br><button onclick="removeCoin(${i})" style="background:#ff4444;color:#fff;border:none;padding:5px 12px;border-radius:20px;margin-top:5px;cursor:pointer;font-size:11px">Remove</button></div></div>`;
+  });
+  document.getElementById('totalValue').innerText = "$" + total.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('totalCoins').innerText = totalAmount.toLocaleString();
+  document.getElementById('coinCount').innerText = myCoins.length;
+  localStorage.setItem('gelo_wallet_coins', JSON.stringify(myCoins));
+}
+
+function addCoin(){
+  let name = document.getElementById('coinName').value;
+  let symbol = document.getElementById('coinSymbol').value;
+  let amount = parseFloat(document.getElementById('coinAmount').value);
+  let price = parseFloat(document.getElementById('coinPrice').value);
+  if(!name || !symbol || !amount || !price){ alert("Please complete all fields."); return; }
+  myCoins.push({name:name, symbol:symbol, amount:amount, price:price});
+  renderCoins();
+  document.getElementById('coinName').value=""; document.getElementById('coinSymbol').value=""; document.getElementById('coinAmount').value=""; document.getElementById('coinPrice').value="";
+  alert("Added " + name + " to your wallet.");
+}
+
+function removeCoin(i){
+  if(confirm("Remove " + myCoins[i].name + "?")){ myCoins.splice(i,1); renderCoins(); }
+}
+
+function copyAddress(){
+  let addr = document.getElementById('walletAddress').innerText;
+  navigator.clipboard.writeText(addr);
+  alert("Copied: " + addr);
+}
+
+let saved = localStorage.getItem('gelo_wallet_coins');
+if(saved){ myCoins = JSON.parse(saved); }
+renderCoins();
+</script>
+</body>
+</html>
