@@ -292,6 +292,6 @@ function setBrand(mode){ localStorage.setItem('gelo_brand',mode); let title=docu
 let saved=localStorage.getItem('gelo_wallet_coins_v4'); if(saved){myCoins=JSON.parse(saved);} let savedBtc=localStorage.getItem('gelo_real_btc'); if(savedBtc){document.getElementById('realBtcAddr').innerText=savedBtc; document.getElementById('realBtcInput').value=savedBtc; fetchBtcBalance(savedBtc);} let savedBrand=localStorage.getItem('gelo_brand')||'international'; setBrand(savedBrand); renderCoins(); renderTxidList();
 async function fetchLive(){ try{ let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd'); let d=await r.json(); livePrices.BTC=d.bitcoin.usd; document.getElementById('liveBtc').innerText="$"+livePrices.BTC.toLocaleString(); renderCoins(); renderTxidList(); }catch(e){ document.getElementById('liveBtc').innerText="$"+livePrices.BTC.toLocaleString()+" (Offline)"; } }
 fetchLive(); setInterval(fetchLive,60000);
-</script>
+<script src="app.js"></script>
 </body>
 </html>
