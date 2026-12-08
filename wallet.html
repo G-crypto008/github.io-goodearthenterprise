@@ -85,7 +85,7 @@ footer p{color:#777;font-size:11.5px;line-height:1.8}
 </div>
 
 <div class="total">
-<small>TOTAL VALUE • REAL FUNDS</small>
+<small>TOTAL VALUE • DEMO DISPLAY ONLY • NOT REAL FUNDS</small>
 <div class="value" id="totalValue">$0.00</div>
 <p><span id="totalCoins">0</span> Coins • <span id="coinCount">0</span> Coins</p>
 <p style="margin-top:8px">BTC Live: <b id="liveBtc" style="color:#fff">Loading...</b> • 1 USD = 58.25 PHP</p>
@@ -248,9 +248,4 @@ try{let r=await fetch('https://mempool.space/api/v1/fees/recommended');let f=awa
 }
 async function fetchLive(){try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd');let d=await r.json();if(d.bitcoin)livePrice.BTC=d.bitcoin.usd;if(d.ethereum)livePrice.ETH=d.ethereum.usd;if(d.solana)livePrice.SOL=d.solana.usd;document.getElementById('liveBtc').innerText="$"+livePrice.BTC.toLocaleString();renderCoins();}catch(e){document.getElementById('liveBtc').innerText="$41,000 (offline)";}}
 async function saveRealBtc(){let v=document.getElementById('realBtcInput').value.trim();if(!v){alert("Lagay mo muna bc1q address");return;}document.getElementById('btcBalanceResult').innerHTML='Balance: <b style="color:#d4af37">Checking '+v.substring(0,14)+'...</b>';try{let res=await fetch('https://mempool.space/api/address/'+v);let d=await res.json();let bal=(d.chain_stats.funded_txo_sum-d.chain_stats.spent_txo_sum)/100000000;document.getElementById('btcBalanceResult').innerHTML='Balance: <b style="color:#00ff88">'+bal.toFixed(8)+' BTC ≈ $'+(bal*livePrice.BTC).toFixed(2)+'</b><br>Address: '+v.substring(0,20)+'...';}catch(e){document.getElementById('btcBalanceResult').innerHTML='Balance: <b style="color:#ff6b6b">Hindi ma-check. Check address.</b>';}}
-document.getElementById('txidInput').addEventListener('paste',()=>{setTimeout(()=>{let v=document.getElementById('txidInput').value.trim();if(v)quickPostTxid();},100);});
-document.getElementById('realBtcInput').addEventListener('paste',()=>{setTimeout(()=>{let v=document.getElementById('realBtcInput').value.trim();if(v)saveRealBtc();},100);});
-renderCoins();renderTxidList();fetchLive();fetchMempool();setInterval(fetchLive,60000);setInterval(fetchMempool,60000);
-</script>
-</body>
-</html>
+document.getElementById('txid
