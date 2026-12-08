@@ -8,62 +8,51 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:radial-gradient(ellipse at top,#0a0f1e 0%,#000 60%);color:#fff;line-height:1.6}
 .container{max-width:680px;margin:0 auto;padding:22px 18px 40px}
-.top{text-align:center;padding:28px 16px 20px;border:1px solid rgba(212,175,55,.35);border-radius:22px;background:linear-gradient(180deg,rgba(212,175,55,.12),rgba(0,0,0,.6))}
+.top{text-align:center;padding:28px 16px;border:1px solid rgba(212,175,55,.35);border-radius:22px}
 .top small{color:#d4af37;letter-spacing:3px;font-size:11px;font-weight:800}
 .top h1{font-size:38px;line-height:1.05;font-weight:900}
-.top h1 span{color:#d4af37;background:linear-gradient(90deg,#d4af37,#fff,#d4af37);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
-@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,.35)}50%{box-shadow:0 0 0 8px rgba(0,255,136,0)}}
+.top h1 span{color:#d4af37;background:linear-gradient(90deg,#d4af37,#fff,#d4af37);background-size:200% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .top p{color:#aaa;font-size:13px}
-.switch{display:flex;background:#111;border:1px solid #222;border-radius:50px;padding:4px;margin:16px auto 0;max-width:480px}
-.switch button{flex:1;padding:11px;border-radius:50px;border:none;cursor:pointer;font-weight:800;font-size:13px}
+.switch{display:flex;background:#111;border:1px solid #222;border-radius:50px;padding:4px;margin:16px 0}
+.switch button{flex:1;padding:11px;border-radius:50px;border:none;cursor:pointer;font-weight:800}
 .switch button.active{background:#d4af37;color:#000}
 .switch button:not(.active){background:transparent;color:#bbb}
 .profile,.card{border:1px solid #222;border-radius:18px;padding:20px;background:rgba(255,255,255,.03)}
-.profile{border-color:rgba(212,175,55,.4);margin:18px 0}
-.profile h2,.section h2{color:#d4af37;font-size:15px;letter-spacing:1px;text-align:center;margin-bottom:12px}
+.profile h2,.section h2{color:#d4af37;font-size:18px;letter-spacing:1px;text-align:center;margin-bottom:12px}
 .profile table{width:100%;border-collapse:collapse}
 .profile td{padding:9px 0;border-bottom:1px solid #1e1e1e;font-size:13.5px}
 .profile td:first-child{color:#888;width:36%}
 .profile td:last-child{font-weight:700;word-break:break-all}
-.total{border:1px solid rgba(0,255,136,.4);border-radius:20px;padding:22px;text-align:center;background:linear-gradient(180deg,rgba(0,255,136,.12),rgba(0,0,0,.4));animation:pulse 2.5s infinite}
+.total{border:1px solid rgba(0,255,136,.4);border-radius:20px;padding:22px;text-align:center;background:rgba(0,255,136,.06);margin:16px 0}
 .total small{color:#bbb;letter-spacing:1px;font-size:11px}
-.total .value{font-size:48px;font-weight:900;color:#00ff88;margin:6px 0}
+.total .value{font-size:42px;font-weight:900;color:#00ff88;margin:6px 0}
 .total p{color:#bbb;font-size:13px}
 .section{margin:26px 0}
-.section h2{text-align:left;font-size:18px;margin-bottom:12px}
-.card{margin-bottom:12px}
 .card h3{color:#d4af37;font-size:14px;margin-bottom:6px}
 .card p{color:#bbb;font-size:13.5px}
-input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2a2a2a;background:#0f0f0f;color:#fff;margin-top:8px;font-size:14px;outline:none}
-input:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.15)}
-button{padding:12px 18px;border-radius:50px;border:none;cursor:pointer;font-weight:800;font-size:13.5px;margin-top:10px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #2a2a2a;background:#0f0f0f;color:#fff}
+input:focus{border-color:#d4af37;box-shadow:0 0 3px rgba(212,175,55,.5)}
+button{padding:12px 18px;border-radius:50px;border:none;cursor:pointer;font-weight:800;font-size:13.5px}
 button:active{transform:scale(.97)}
 .btn-gold{background:#d4af37;color:#000}
 .btn-green{background:#00ff88;color:#000}
-.btn-gray{background:#222;color:#fff;border:1px solid #333}
+.btn-gray{background:#222;color:#bbb}
 .btn-full{width:100%}
-.coin{display:flex;justify-content:space-between;align-items:center;border:1px solid #222;border-radius:14px;padding:14px;margin-bottom:10px;background:#0e0e0e}
-.coin b{font-size:14.5px}
+.coin{display:flex;justify-content:space-between;align-items:center;border:1px solid #222;border-radius:12px;padding:12px;margin-bottom:10px}
+.coin b{font-size:14px}
 .coin small{color:#888;display:block;font-size:12px}
 .coin .price{color:#00ff88;font-weight:800;text-align:right;font-size:14px}
-.badge{display:inline-block;padding:6px 11px;border-radius:20px;font-size:11px;font-weight:800;margin:3px 2px}
+.badge{display:inline-block;padding:6px 11px;border-radius:20px;font-size:11px;font-weight:800;margin:2px}
 .badge-green{background:rgba(0,255,136,.12);color:#00ff88;border:1px solid rgba(0,255,136,.4)}
 .badge-gold{background:rgba(212,175,55,.12);color:#d4af37;border:1px solid rgba(212,175,55,.4)}
 .flex{display:flex;gap:8px}
-.flex>*{flex:1}
-.qr{text-align:center;border:1px solid rgba(212,175,55,.4);border-radius:18px;padding:20px;background:rgba(255,255,255,.03)}
-.qr img{width:168px;height:168px;background:#fff;padding:10px;border-radius:12px;margin:12px 0}
-.footer{border-top:1px solid #222;padding-top:18px;text-align:center;margin-top:28px}
-.footer p{color:#777;font-size:11.5px;line-height:1.8}
-.footer b{color:#d4af37}
-.status-box{background:#000;border:1px solid #222;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.7;min-height:60px}
-.txid-item{border:1px solid #222;border-radius:14px;padding:13px;margin-bottom:10px;background:#0e0e0e;position:relative}
-.txid-item:hover{border-color:#d4af37}
-.txid-num{position:absolute;top:10px;right:12px;background:#d4af37;color:#000;font-weight:900;font-size:11px;padding:3px 9px;border-radius:20px}
-.txid-hash{font-size:11px;color:#888;word-break:break-all}
-.txid-amount{font-size:18px;font-weight:900;color:#00ff88}
-@media(max-width:600px){.top h1{font-size:30px}.total .value{font-size:38px}}
+.qr{text-align:center;border:1px solid rgba(212,175,55,.4);border-radius:18px;padding:20px;background:rgba(212,175,55,.04)}
+footer{border-top:1px solid #222;padding-top:18px;text-align:center;margin-top:28px}
+footer p{color:#777;font-size:11.5px;line-height:1.8}
+.status-box{background:#000;border:1px solid #222;border-radius:12px;padding:12px;margin-top:12px;font-size:13px}
+.txid-item{border:1px solid #222;border-radius:14px;padding:14px;margin-bottom:10px;position:relative}
+@media(max-width:600px){.top h1{font-size:30px}.total .value{font-size:34px}}
 </style>
 </head>
 <body>
@@ -74,10 +63,11 @@ button:active{transform:scale(.97)}
 <h1 id="brandTitle"><span>ELLINAR</span><br>Quantum Wallet</h1>
 <p id="brandTagline">International: Ellinar • Local: Gelo • Zero to Eight to Infinity</p>
 <div class="switch">
-<button id="btnIntl" class="active" onclick="setBrand('international')">🌍 ELLINAR • INTL</button>
+<button id="btnIntl" class="active" onclick="setBrand('international')">🌐 ELLINAR • INTL</button>
 <button id="btnLocal" onclick="setBrand('local')">🇵🇭 GELO • LOCAL</button>
 </div>
 <p style="margin-top:10px;font-size:11px;color:#00ff88">● QUANTUM ONLINE • Live • Honest • Walang Boss</p>
+<p style="margin-top:8px;font-size:11px;color:#ffd98a;background:#1a1a1a;border:1px solid #333;padding:8px 10px;border-radius:10px">DEMO WALLET ONLY - No Real Funds Here. Real wallet is private, in owner's wallet app only.</p>
 </div>
 
 <div class="profile">
@@ -87,22 +77,22 @@ button:active{transform:scale(.97)}
 <tr><td>Founder</td><td>Angelo Llanera Ranille</td></tr>
 <tr><td>Company</td><td>Good Earth Enterprise</td></tr>
 <tr><td>Established</td><td>2010 • Philippines</td></tr>
-<tr><td>Brand Address</td><td>GCD08GeloGoodEarthEnterprise008Infinity</td></tr>
-<tr><td>Real BTC Address</td><td id="realBtcAddr">Not set — Use bc1q... for real BTC</td></tr>
-<tr><td>Auto BTC Balance</td><td id="autoBtcBalance">—</td></tr>
+<tr><td>Brand</td><td>GCD08 • Gelo • GoodEarthEnterprise008Infinity</td></tr>
+<tr><td>Real BTC Address</td><td id="realBtcAddr">Not set - Use bc1q... for real BTC</td></tr>
+<tr><td>Private Balance</td><td>Private - For Owner Verification Only</td></tr>
 <tr><td>Status</td><td><span class="badge badge-green">● Active • Quantum Shield ON</span></td></tr>
 </table>
 </div>
 
 <div class="total">
-<small>TOTAL VALUE • LIVE</small>
-<div class="value" id="totalValue">$934.00</div>
-<p><span id="totalCoins">9,001.002</span> Coins • <span id="coinCount">3</span> Coins</p>
+<small>TOTAL VALUE • REAL FUNDS</small>
+<div class="value" id="totalValue">$0.00</div>
+<p><span id="totalCoins">0</span> Coins • <span id="coinCount">0</span> Coins</p>
 <p style="margin-top:8px">BTC Live: <b id="liveBtc" style="color:#fff">Loading...</b> • 1 USD = 58.25 PHP</p>
 <p id="phpValue" style="color:#00ff88;font-weight:800"></p>
 <p id="txidTotalValue" style="color:#d4af37;font-weight:800;margin-top:6px"></p>
 </div>
-<!-- LIVE MEMPOOL DASHBOARD -->
+
 <div class="section">
 <h2>⚡ Live Mempool — Bitcoin Network Ngayon</h2>
 <div class="card" style="border-color:rgba(0,255,136,.4)">
@@ -112,195 +102,155 @@ button:active{transform:scale(.97)}
 </div>
 </div>
 </div>
-<!-- 0. TXID LIST IN ORDER + REAL TIME - NEW UPDATED -->
+
 <div class="section">
 <h2>0. TXID List — In Order • Real Time • Quick Post</h2>
 <div class="card" style="border-color:rgba(212,175,55,.5)">
-<h3>PASTE TXID → AUTO LIST → AUTO AMOUNT</h3>
-<p>Paste mo TXID mo, automatic na sya mapo-post sa list, in order, may amount agad: $1,000, $5,000, $10,000, etc.</p>
-
-<div style="background:#0a0a0a;border:1px solid #d4af37;border-radius:14px;padding:14px;margin-top:14px">
-<div class="flex"><input id="txidInput" placeholder="Paste TXID dito... auto-post agad!" style="margin-top:0"><button onclick="autoPasteTxid()" class="btn-gold" style="flex:0 0 auto;margin-top:0">📋 AUTO-PASTE</button></div>
-<div class="flex"><button onclick="quickPostTxid()" class="btn-green">⚡ QUICK POST</button><button onclick="startAutoCheck()" class="btn-gray">▶ REAL-TIME (10s)</button><button onclick="stopAutoCheck()" class="btn-gray">⏹ STOP</button></div>
-<div id="txidResult" class="status-box">Status: <b style="color:#888">Waiting for TXID...</b><br><span style="font-size:12px;color:#888">Paste mo, auto-post sa list sa baba.</span></div>
+<h3>PASTE TXID — AUTO LIST • AUTO AMOUNT</h3>
+<p>Paste mo TXID mo, automatic na sya mapo-post sa list, in order, may amount agad.</p>
+<div class="flex" style="margin-top:14px">
+<input id="txidInput" placeholder="Paste TXID dito... auto-post agad!">
 </div>
-
-<!-- SUMMARY -->
-<div style="background:#111;border:1px solid #222;border-radius:12px;padding:12px;margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+<div class="flex" style="margin-top:8px">
+<button onclick="quickPostTxid()" class="btn-green">⚡ QUICK POST</button>
+<button onclick="clearAllTxids()" class="btn-gray">Clear All</button>
+</div>
+<div id="txidResult" class="status-box">Status: <b style="color:#888">Waiting for TXID...</b></div>
+</div>
+<div style="background:#111;border:1px solid #222;border-radius:12px;padding:12px;margin-top:12px;display:flex;justify-content:space-between;text-align:center">
 <div><b style="font-size:12px;color:#888">TOTAL TXIDs</b><br><b id="txidCount" style="font-size:18px">0</b></div>
-<div style="text-align:center"><b style="font-size:12px;color:#888">TOTAL BTC IN LIST</b><br><b id="txidTotalBtc" style="font-size:18px;color:#00ff88">0 BTC</b></div>
-<div style="text-align:right"><b style="font-size:12px;color:#888">TOTAL USD IN LIST</b><br><b id="txidTotalUsd" style="font-size:18px;color:#d4af37">$0</b></div>
+<div><b style="font-size:12px;color:#888">TOTAL BTC IN LIST</b><br><b id="txidTotalBtc" style="font-size:18px">0</b></div>
+<div><b style="font-size:12px;color:#888">TOTAL USD IN LIST</b><br><b id="txidTotalUsd" style="font-size:18px">$0</b></div>
 </div>
-<div class="flex"><button onclick="refreshAllTxids()" class="btn-gray">🔄 REFRESH ALL</button><button onclick="clearAllTxids()" class="btn-gray" style="background:#3a1111;color:#ff6b6b;border-color:#ff4444">🗑 CLEAR LIST</button></div>
-
-<!-- LIST -->
+<div class="flex" style="margin-top:10px"><button onclick="refreshAllTxids()" class="btn-gray">🔄 REFRESH ALL</button></div>
 <div id="txidList" style="margin-top:14px">
-<p style="color:#888;font-size:13px;text-align:center;padding:20px;border:1px dashed #333;border-radius:12px">Wala pang TXID. Paste ka ng TXID sa taas, lalabas dito in order.<br>Hal: TXID #1 — $1,000 • TXID #2 — $5,000 • TXID #3 — $10,000</p>
-</div>
-
+<p style="color:#888;font-size:13px;text-align:center;padding:20px;border:1px dashed #333;border-radius:12px">Walang TXID pa. Paste ka muna sa taas pre.</p>
 </div>
 </div>
 
-<!-- 1. ADDRESS -->
-<div class="section"><h2>1. Wallet Address — Auto Balance</h2>
-<div class="card"><h3>MY BRAND ADDRESS</h3><p id="walletAddress">GCD08GeloGoodEarthEnterprise008Infinity</p>
-<div class="flex"><button class="btn-gold" onclick="copyAddress()">Copy Address</button><button class="btn-green" onclick="alert('QR Downloaded')">Download QR</button></div>
-<div style="background:#0a0a0a;border:1px solid #00ff88;border-radius:14px;padding:14px;margin-top:14px">
-<h3 style="color:#00ff88;font-size:13px">⚡ REAL BTC ADDRESS — AUTO ADD</h3>
-<p style="font-size:12px">Paste mo bc1q... address mo. Auto-fetch balance + auto-update Bitcoin mo.</p>
-<div class="flex" style="margin-top:8px"><input id="realBtcInput" placeholder="Paste bc1q... address..." style="margin-top:0"><button onclick="autoPasteBtcAddr()" class="btn-gold" style="flex:0 0 auto;margin-top:0">📋 PASTE</button></div>
-<div class="flex"><button onclick="saveRealBtc()" class="btn-green">⚡ CHECK & AUTO-ADD</button><button onclick="refreshBtcBalance()" class="btn-gray">🔄 REFRESH</button></div>
+<div class="section">
+<h2>1. Wallet Address — Auto Balance</h2>
+<div class="card">
+<h3>MY BRAND ADDRESS</h3>
+<p id="walletAddress" style="word-break:break-all">GCD08GeloGoodEarthEnterprise008Infinity</p>
+<div class="flex" style="margin-top:10px"><button class="btn-gold" onclick="copyAddress()">Copy Address</button></div>
+<h3 style="margin-top:16px;color:#00ff88">⚡ REAL BTC ADDRESS — AUTO ADD</h3>
+<p>Paste mo bc1q... address mo, auto-fetch balance + auto-update Bitcoin mo.</p>
+<div class="flex" style="margin-top:8px"><input id="realBtcInput" placeholder="Paste bc1q... address..."><button onclick="saveRealBtc()" class="btn-green">⚡ CHECK & AUTO-ADD</button></div>
 <div id="btcBalanceResult" class="status-box">Balance: <b style="color:#888">Waiting for BTC address...</b></div>
 </div>
-</div></div>
-
-<div class="section"><h2>2. My Coins</h2><div id="coinsList"></div></div>
-
-<div class="section"><h2>3. Add Coin</h2>
-<div class="card"><h3>ADD NEW COIN</h3>
-<input id="coinName" placeholder="Coin Name — Gelo Coin">
-<input id="coinSymbol" placeholder="Symbol — GELO">
-<input id="coinAmount" type="number" placeholder="Amount — 1000">
-<input id="coinPrice" type="number" step="0.0001" placeholder="Price per coin in $ — 0.10">
-<button class="btn-gold btn-full" onclick="addCoin()">Add Coin To Wallet</button></div></div>
-
-<div class="section"><h2>4. Buy / Sell History</h2>
-<div class="card"><p>Dec 01, 2026 — BUY BTC 0.02 @ $41,000<br>Dec 03, 2026 — BUY ETH 0.50 @ $2,600<br>Dec 05, 2026 — BUY SOL 5.0 @ $120<br>Dec 06, 2026 — SELL SOL 1.0 @ $140</p></div></div>
-
-<div class="qr"><h2 style="color:#d4af37;font-size:17px">5. My QR Code</h2><p style="color:#bbb;font-size:13px">Scan to send to Gelo — Brand Address</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=GCD08GeloGoodEarthEnterprise008Infinity" alt="QR"><br><button class="btn-gold" onclick="copyAddress()">Copy Address</button></div>
-
-<div class="section"><h2>6. Scan QR Code</h2><div class="card"><h3>SCAN TO SEND</h3><p>Scan QR of another wallet to send coins.</p><button class="btn-gold btn-full" onclick="alert('Scanner opening... Please allow camera.')">Open Scanner</button></div></div>
-
-<div class="section"><h2>7. Security — Quantum Shield</h2>
-<div class="card" style="border-color:rgba(0,255,136,.4);background:rgba(0,255,136,.06)"><h3 style="color:#00ff88">PROTECTED BY GELO • QUANTUM SHIELD ON</h3><p>• HTTPS Only • 2FA Enabled<br>• No Private Keys Shared In Chat<br>• Post-Quantum Shield: ON — Wag Pakialamanan ng AI<br>• Founder: Angelo Llanera Ranille • Est. 2010<br>• NEVER share seed phrase / private key to anyone, even to AI.</p></div></div>
-
-<div class="footer"><p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br><span id="footerBrand">Ellinar International / Gelo Local</span><br>Founder: Angelo Llanera Ranille • Est. 2010 • Philippines • Assets: ₱5B • Other Assets: Not Declare<br>© 2026 All Rights Reserved. | 0 to 8 to Infinity<br><span style="color:#555">Portfolio tracker. Real balances from public explorer. Real BTC moves only with TXID.</span></p></div>
-
 </div>
-<script>
-let myCoins=[{name:"G-Crypto008",symbol:"GC008",amount:8000,price:0.08},{name:"Bitcoin",symbol:"BTC",amount:0.002,price:97000},{name:"Gelo Coin",symbol:"GELO",amount:1000,price:0.10}];
-let livePrices={BTC:97000}; let USD_PHP=58.25;
-function renderCoins(){
-  let list=document.getElementById('coinsList'); list.innerHTML=""; let total=0,totalAmount=0;
-  myCoins.forEach((c,i)=>{ let price=c.symbol==='BTC'?livePrices.BTC:c.price; let value=c.amount*price; total+=value; totalAmount+=c.amount;
-  list.innerHTML+=`<div class="coin"><div><b>${c.name} (${c.symbol})</b><small>${c.amount.toLocaleString(undefined,{maximumFractionDigits:8})} × $${price.toLocaleString()}</small></div><div class="price">$${value.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}<br><button onclick="removeCoin(${i})" style="background:#ff4444;color:#fff;padding:5px 12px;margin-top:5px;font-size:11px">Remove</button></div></div>`; });
-  document.getElementById('totalValue').innerText="$"+total.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-  document.getElementById('totalCoins').innerText=totalAmount.toLocaleString();
-  document.getElementById('coinCount').innerText=myCoins.length;
-  document.getElementById('phpValue').innerText="≈ ₱"+(total*USD_PHP).toLocaleString(undefined,{maximumFractionDigits:2})+" PHP";
-  localStorage.setItem('gelo_wallet_coins_v4',JSON.stringify(myCoins));
-}
-function addCoin(){ let n=document.getElementById('coinName').value,s=document.getElementById('coinSymbol').value,a=parseFloat(document.getElementById('coinAmount').value),p=parseFloat(document.getElementById('coinPrice').value); if(!n||!s||!a||!p){alert("Please complete all fields.");return;} myCoins.push({name:n,symbol:s,amount:a,price:p}); renderCoins(); document.getElementById('coinName').value="";document.getElementById('coinSymbol').value="";document.getElementById('coinAmount').value="";document.getElementById('coinPrice').value=""; alert("Added "+n); }
-function removeCoin(i){ if(confirm("Remove "+myCoins[i].name+"?")){myCoins.splice(i,1);renderCoins();} }
-function copyAddress(){ navigator.clipboard.writeText(document.getElementById('walletAddress').innerText); alert("Copied"); }
 
-// ===== NEW: TXID LIST IN ORDER + REAL TIME + QUICK POST =====
-let txidHistory = JSON.parse(localStorage.getItem('gelo_txid_history')||'[]');
+<div class="section">
+<h2>2. My Coins — Demo Display Only</h2>
+<div id="coinsList"></div>
+<div class="card">
+<h3>Add Coin To Wallet</h3>
+<div class="flex" style="margin-top:10px"><input id="coinName" placeholder="Coin Name"><input id="coinSymbol" placeholder="Symbol"></div>
+<div class="flex" style="margin-top:8px"><input id="coinAmount" type="number" placeholder="Amount"><input id="coinPrice" type="number" placeholder="Price USD"></div>
+<button class="btn-gold btn-full" onclick="addCoin()" style="margin-top:10px">Add Coin To Wallet</button>
+</div>
+</div>
+
+<div class="section">
+<h2>3. Buy / Sell History</h2>
+<div class="card"><p>Dec 01, 2026 — BUY BTC 0.02 @ $41,000<br>Dec 03, 2026 — BUY ETH 0.50 @ $2,600<br><span style="color:#888;font-size:12px">Demo history only — for display</span></p></div>
+</div>
+
+<div class="section">
+<h2>4. Security — Quantum Shield</h2>
+<div class="card" style="border-color:rgba(0,255,136,.4);background:rgba(0,255,136,.06)">
+<h3 style="color:#00ff88">● 2FA ON • ENCRYPTED • PRIVATE WALLET SEPARATE</h3>
+<p>Public page = DEMO only. Real funds are NOT on this page. Real wallet is private, in owner's wallet app only, with 2FA + encryption.</p>
+<p style="margin-top:8px;color:#ffd98a">Never share private key / seed phrase. Never send in DM.</p>
+</div>
+</div>
+
+<div class="qr">
+<h2 style="color:#d4af37;font-size:17px">5. My QR Code</h2>
+<p style="color:#bbb;font-size:13px">Scan QR Code — Demo Address Only</p>
+<div style="width:168px;height:168px;background:#fff;padding:10px;border-radius:12px;margin:12px auto">QR DEMO</div>
+</div>
+
+<div class="section">
+<h2>6. Scan QR Code</h2>
+<div class="card"><h3>SCAN TO SEND</h3><p>Scan QR of another wallet to send — Demo only.</p></div>
+</div>
+
+<footer>
+<p><b>GOOD EARTH ENTERPRISE | GELO'S PLACE</b><br><span id="footerBrand">Ellinar I</span> • Est. 2010 • Philippines<br>Demo Wallet — Display Only • Private Balance — For Owner Verification Only<br>© 2026 All Rights Reserved. | 0 to 8 to Infinity</p>
+</footer>
+</div>
+
+<script>
+// DEMO COINS - DEMO DISPLAY ONLY - HINDI TOTOO
+let myCoins=[
+{name:"G-Crypto008",symbol:"GC008",amount:1000,price:0.08},
+{name:"Bitcoin",symbol:"BTC",amount:10,price:41000},
+{name:"Ethereum",symbol:"ETH",amount:101,price:2600},
+{name:"Solana",symbol:"SOL",amount:56,price:150},
+{name:"Tether",symbol:"USDT",amount:34,price:1}
+];
+let livePrice={BTC:41000,ETH:2600,SOL:150};
+let USD_PHP=58.25;
+let txidHistory=JSON.parse(localStorage.getItem('gelo_txid_history')||'[]');
 let autoCheckTimer=null;
 
-function saveTxidHistory(){ localStorage.setItem('gelo_txid_history', JSON.stringify(txidHistory)); }
-function renderTxidList(){
-  let listBox=document.getElementById('txidList');
-  let totalBtc=0, totalUsd=0;
-  txidHistory.forEach(t=>{ totalBtc+=t.amountBtc||0; totalUsd+=t.amountUsd||0; });
-  document.getElementById('txidCount').innerText=txidHistory.length;
-  document.getElementById('txidTotalBtc').innerText=totalBtc.toFixed(8)+" BTC";
-  document.getElementById('txidTotalUsd').innerText="$"+totalUsd.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-  document.getElementById('txidTotalValue').innerText = txidHistory.length>0 ? `TXID List Total: $${totalUsd.toLocaleString(undefined,{maximumFractionDigits:2})} • ${txidHistory.length} TXIDs` : "";
-  if(txidHistory.length===0){
-    listBox.innerHTML=`<p style="color:#888;font-size:13px;text-align:center;padding:20px;border:1px dashed #333;border-radius:12px">Wala pang TXID. Paste ka ng TXID sa taas, lalabas dito in order.<br>Hal: TXID #1 — $1,000 • TXID #2 — $5,000 • TXID #3 — $10,000</p>`;
-    return;
-  }
-  // In order: pinaka-bago sa taas? Hindi - in order 1,2,3... oldest first para malinaw
-  let html="";
-  txidHistory.forEach((t,idx)=>{
-    let statusColor = t.status==='CONFIRMED' ? '#00ff88' : t.status==='PENDING' ? '#d4af37' : '#ff6b6b';
-    let statusText = t.status==='CONFIRMED' ? '✅ CONFIRMED' : t.status==='PENDING' ? '⏳ PENDING' : '❌ NOT FOUND / VAULT';
-    html+=`<div class="txid-item">
-      <span class="txid-num">#${idx+1}</span>
-      <div class="txid-amount">$${(t.amountUsd||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
-      <div style="font-size:13px;color:#fff">${(t.amountBtc||0).toFixed(8)} BTC • <span style="color:${statusColor};font-weight:800">${statusText}</span></div>
-      <div class="txid-hash">${t.txid}</div>
-      <div style="font-size:12px;color:#888;margin-top:4px">To: ${t.toAddr||'—'}<br>Posted: ${t.date} • ${t.time} • Block: ${t.block||'—'}</div>
-      <div class="flex" style="margin-top:8px"><button onclick="window.open('https://mempool.space/tx/${t.txid}','_blank')" class="btn-gray" style="font-size:12px;padding:8px">View Explorer</button><button onclick="removeTxid(${idx})" style="background:#3a1111;color:#ff6b6b;border:1px solid #ff4444;font-size:12px;padding:8px">Delete</button></div>
-    </div>`;
-  });
-  listBox.innerHTML=html;
+function renderCoins(){
+let list=document.getElementById('coinsList'); list.innerHTML="";
+let total=0,totalAmount=0;
+myCoins.forEach((c,i)=>{
+let price=c.symbol==="BTC"?livePrice.BTC:c.symbol==="ETH"?livePrice.ETH:c.symbol==="SOL"?livePrice.SOL:c.price;
+let value=c.amount*price; total+=value; totalAmount+=c.amount;
+list.innerHTML+=`<div class="coin"><div><b>${c.name} (${c.symbol})</b><small>${c.amount.toLocaleString()} Coins • Demo</small></div><div class="price">$${value.toFixed(2)}<br><small style="color:#888">$${price.toLocaleString()}</small><br><button class="btn-gray" style="padding:4px 10px;margin-top:4px" onclick="removeCoin(${i})">Remove</button></div></div>`;
+});
+document.getElementById('totalValue').innerText="$"+total.toFixed(2)+" (Demo)";
+document.getElementById('totalCoins').innerText=totalAmount.toLocaleString(undefined,{maximumFractionDigits:3});
+document.getElementById('coinCount').innerText=myCoins.length;
+document.getElementById('phpValue').innerText="≈ ₱"+(total*USD_PHP).toLocaleString(undefined,{maximumFractionDigits:2})+" PHP (Demo)";
+localStorage.setItem('gelo_wallet_coins_v4',JSON.stringify(myCoins));
 }
-function removeTxid(idx){ if(confirm("Delete TXID #"+(idx+1)+"?")){ txidHistory.splice(idx,1); saveTxidHistory(); renderTxidList(); } }
-function clearAllTxids(){ if(confirm("Clear lahat ng TXID list?")){ txidHistory=[]; saveTxidHistory(); renderTxidList(); document.getElementById('txidResult').innerHTML="List cleared."; } }
+function addCoin(){let n=document.getElementById('coinName').value,s=document.getElementById('coinSymbol').value,a=parseFloat(document.getElementById('coinAmount').value),p=parseFloat(document.getElementById('coinPrice').value);if(!n||!s||!a||!p){alert("Fill all pre");return;}myCoins.push({name:n,symbol:s,amount:a,price:p});renderCoins();}
+function removeCoin(i){if(confirm("Remove "+myCoins[i].name+"?")){myCoins.splice(i,1);renderCoins();}}
+function copyAddress(){navigator.clipboard.writeText(document.getElementById('walletAddress').innerText);alert("Copied!");}
+function setBrand(mode){localStorage.setItem('gelo_brand',mode);let title=document.getElementById('brandTitle');let tag=document.getElementById('brandTagline');let foot=document.getElementById('footerBrand');document.getElementById('btnIntl').className=mode==='international'?'active':'';document.getElementById('btnLocal').className=mode==='local'?'active':'';if(mode==='local'){title.innerHTML="<span>GELO</span><br>Quantum Wallet";tag.innerText="Local: Gelo • Philippines • Zero to Eight to Infinity";foot.innerText="Gelo • Local";}else{title.innerHTML="<span>ELLINAR</span><br>Quantum Wallet";tag.innerText="International: Ellinar • Local: Gelo • Zero to Eight to Infinity";foot.innerText="Ellinar I";}}
+
+function saveTxidHistory(){localStorage.setItem('gelo_txid_history',JSON.stringify(txidHistory));}
+function renderTxidList(){
+let listBox=document.getElementById('txidList');let totalBtc=0,totalUsd=0;
+txidHistory.forEach(t=>{totalBtc+=t.amountBtc||0;totalUsd+=t.amountUsd||0;});
+document.getElementById('txidCount').innerText=txidHistory.length;
+document.getElementById('txidTotalBtc').innerText=totalBtc.toFixed(8)+" BTC";
+document.getElementById('txidTotalUsd').innerText="$"+totalUsd.toLocaleString(undefined,{minimumFractionDigits:2});
+document.getElementById('txidTotalValue').innerText=txidHistory.length>0?"TXID List Total: $"+totalUsd.toLocaleString(undefined,{minimumFractionDigits:2}):"";
+if(txidHistory.length===0){listBox.innerHTML='<p style="color:#888;font-size:13px;text-align:center;padding:20px;border:1px dashed #333;border-radius:12px">Walang TXID pa. Paste ka muna sa taas pre.</p>';return;}
+let html="";txidHistory.forEach((t,idx)=>{let c=t.status==='CONFIRMED'?'#00ff88':t.status==='PENDING'?'#d4af37':'#ff6b6b';html+=`<div class="txid-item"><span style="position:absolute;top:1px;right:8px;font-weight:900;color:#d4af37">#${idx+1}</span><div style="color:${c};font-weight:800">${t.status==='CONFIRMED'?'✅ CONFIRMED':t.status==='PENDING'?'⏳ PENDING':'❌ '+t.status}</div><div style="font-size:12px;color:#888;word-break:break-all">TXID: ${t.txid}</div><div style="color:#00ff88;font-weight:800">$${(t.amountUsd||0).toFixed(2)} • ${(t.amountBtc||0).toFixed(8)} BTC</div><div style="font-size:12px;color:#888">To: ${t.toAddr||'-'} • Posted: ${t.date||''}</div><div class="flex" style="margin-top:8px"><button onclick="window.open('https://mempool.space/tx/${t.txid}')" class="btn-gray">View on Mempool</button><button onclick="removeTxid(${idx})" class="btn-gray">Delete</button></div></div>`;});listBox.innerHTML=html;
+}
+function removeTxid(idx){if(confirm("Delete TXID #"+(idx+1)+"?")){txidHistory.splice(idx,1);saveTxidHistory();renderTxidList();}}
+function clearAllTxids(){if(confirm("Clear lahat ng TXID list?")){txidHistory=[];saveTxidHistory();renderTxidList();}}
 async function fetchTxidData(txid){
-  // Kuha amount + status from mempool.space
-  try{
-    let res=await fetch(`https://mempool.space/api/tx/${txid}`);
-    if(res.status===404) return {status:'NOT_FOUND', amountBtc:0, amountUsd:0, toAddr:'Vault / Not Broadcasted', block:'—'};
-    let d=await res.json();
-    let totalBtc=0, toAddr='';
-    if(d.vout){ d.vout.forEach(o=>{ totalBtc+=o.value/100000000; if(!toAddr) toAddr=o.scriptpubkey_address; }); }
-    // Kung gusto mo yung unang output lang, hindi total, palitan mo totalBtc = d.vout[0].value/1e8
-    let confirmed=d.status&&d.status.confirmed;
-    return {status: confirmed?'CONFIRMED':'PENDING', amountBtc:totalBtc, amountUsd: totalBtc*livePrices.BTC, toAddr:toAddr, block: confirmed? d.status.block_height : 'Mempool'};
-  }catch(e){ return {status:'OFFLINE', amountBtc:0, amountUsd:0, toAddr:'Offline', block:'—'}; }
+try{let res=await fetch('https://mempool.space/api/tx/'+txid);if(res.status===404)return{status:'NOT_FOUND',amountBtc:0,amountUsd:0,toAddr:'Vault / Not Broadcast',block:'-'};let d=await res.json();let totalBtc=0,toAddr='';if(d.vout)d.vout.forEach(o=>{totalBtc+=o.value/100000000;if(!toAddr)toAddr=o.scriptpubkey_address;});return{status:d.status&&d.status.confirmed?'CONFIRMED':'PENDING',amountBtc:totalBtc,amountUsd:totalBtc*livePrice.BTC,toAddr:toAddr,block:d.status&&d.status.block_height||'-'};}catch(e){return{status:'OFFLINE',amountBtc:0,amountUsd:0,toAddr:'Offline',block:'-'};}
 }
 async function quickPostTxid(){
-  let tx=document.getElementById('txidInput').value.trim();
-  if(!tx){ alert("Pre, lagay mo muna TXID mo! Paste mo muna."); return; }
-  if(tx.length<20){ alert("Pre, hindi TXID yan. Dapat 64 chars."); return; }
-  // Check duplicate
-  if(txidHistory.some(t=>t.txid===tx)){ alert("Nasa list na yan pre! TXID #"+(txidHistory.findIndex(t=>t.txid===tx)+1)); return; }
-  document.getElementById('txidResult').innerHTML=`Posting... <b style="color:#d4af37">${tx.substring(0,16)}...</b> — fetching amount real time...`;
-  // Quick post agad - lagay muna sa list as PENDING, tapos update amount real time
-  let now=new Date();
-  let newItem={txid:tx, amountBtc:0, amountUsd:0, status:'PENDING', toAddr:'Fetching...', block:'—', date: now.toLocaleDateString(), time: now.toLocaleTimeString()};
-  txidHistory.push(newItem); saveTxidHistory(); renderTxidList();
-  document.getElementById('txidInput').value="";
-  // Fetch real amount
-  let data=await fetchTxidData(tx);
-  let idx=txidHistory.findIndex(t=>t.txid===tx);
-  if(idx>=0){ txidHistory[idx].amountBtc=data.amountBtc; txidHistory[idx].amountUsd=data.amountUsd; txidHistory[idx].status=data.status; txidHistory[idx].toAddr=data.toAddr; txidHistory[idx].block=data.block; saveTxidHistory(); renderTxidList(); }
-  document.getElementById('txidResult').innerHTML=`✅ Posted! TXID #${txidHistory.length} — <b style="color:#00ff88">$${data.amountUsd.toLocaleString(undefined,{maximumFractionDigits:2})}</b> • ${data.amountBtc.toFixed(8)} BTC • ${data.status}`;
-  // Auto-start real time check para mag-update
-  startAutoCheck();
+let tx=document.getElementById('txidInput').value.trim();if(!tx){alert('Pre, lagay mo muna TXID mo! Paste mo muna.');return;}
+if(tx.length<20){alert('Pre, hindi TXID yan. Dapat 64 chars.');return;}
+if(txidHistory.some(t=>t.txid===tx)){alert("Nasa list na yan pre!");return;}
+document.getElementById('txidResult').innerHTML='Status: <b style="color:#d4af37">Posting... '+tx.substring(0,12)+'...</b>';
+let now=new Date();let newItem={txid:tx,amountBtc:0,amountUsd:0,status:'PENDING',toAddr:'Fetching...',block:'-',date:now.toLocaleString()};
+txidHistory.push(newItem);saveTxidHistory();renderTxidList();document.getElementById('txidInput').value="";
+let data=await fetchTxidData(tx);let idx=txidHistory.findIndex(t=>t.txid===tx);if(idx>=0){txidHistory[idx].amountBtc=data.amountBtc;txidHistory[idx].amountUsd=data.amountUsd;txidHistory[idx].status=data.status;txidHistory[idx].toAddr=data.toAddr;saveTxidHistory();renderTxidList();document.getElementById('txidResult').innerHTML='✅ Posted! TXID #'+(idx+1)+' — <b style="color:#00ff88">$'+data.amountUsd.toFixed(2)+'</b>';}
+startAutoCheck();
 }
-async function refreshAllTxids(){
-  if(txidHistory.length===0){ alert("Wala pang TXID sa list pre."); return; }
-  document.getElementById('txidResult').innerHTML="Refreshing all TXIDs real time...";
-  for(let i=0;i<txidHistory.length;i++){
-    let data=await fetchTxidData(txidHistory[i].txid);
-    txidHistory[i].amountBtc=data.amountBtc; txidHistory[i].amountUsd=data.amountUsd; txidHistory[i].status=data.status; txidHistory[i].toAddr=data.toAddr; txidHistory[i].block=data.block;
-  }
-  saveTxidHistory(); renderTxidList();
-  document.getElementById('txidResult').innerHTML="✅ All TXIDs refreshed real time!";
+async function refreshAllTxids(){if(txidHistory.length===0){alert("Wala pang TXID sa list pre.");return;}document.getElementById('txidResult').innerHTML="Refreshing all TXIDs real time...";for(let i=0;i<txidHistory.length;i++){let data=await fetchTxidData(txidHistory[i].txid);txidHistory[i].amountBtc=data.amountBtc;txidHistory[i].amountUsd=data.amountUsd;txidHistory[i].status=data.status;txidHistory[i].toAddr=data.toAddr;}saveTxidHistory();renderTxidList();document.getElementById('txidResult').innerHTML='✅ All TXIDs refreshed real time!';}
+function startAutoCheck(){if(autoCheckTimer)clearInterval(autoCheckTimer);if(txidHistory.length===0)return;autoCheckTimer=setInterval(refreshAllTxids,60000);}
+async function fetchMempool(){
+try{let r=await fetch('https://mempool.space/api/v1/fees/recommended');let f=await r.json();let r2=await fetch('https://mempool.space/api/mempool');let m=await r2.json();document.getElementById('mempoolLive').innerHTML=`<p style="color:#fff">Fastest: <b style="color:#00ff88">${f.fastestFee} sat/vB</b> • Half Hour: <b>${f.halfHourFee}</b> • Hour: <b>${f.hourFee}</b> • Economy: <b>${f.economyFee}</b> • Minimum: <b>${f.minimumFee}</b></p><p style="color:#888;font-size:12px;margin-top:6px">Mempool Count: ${m.count} • Size: ${(m.vsize/1000000).toFixed(2)} MB • Total Fees: ${(m.total_fee/100000000).toFixed(3)} BTC • Source: mempool.space • Live</p>`;}catch(e){document.getElementById('mempoolLive').innerHTML='<p style="color:#ff6b6b">Offline — hindi ma-load mempool ngayon. Try refresh.</p>';}
 }
-// Auto-paste TXID -> auto quick post agad!
-async function autoPasteTxid(){
-  try{ let t=await navigator.clipboard.readText(); if(!t){alert("Walang laman clipboard mo pre.");return;} t=t.trim(); document.getElementById('txidInput').value=t; quickPostTxid(); }
-  catch(e){ document.getElementById('txidInput').focus(); alert("Long-press sa box > PASTE, tapos pindot QUICK POST."); }
-}
-document.getElementById('txidInput').addEventListener('paste',()=>{ setTimeout(()=>{ let tx=document.getElementById('txidInput').value.trim(); if(tx) quickPostTxid(); },100); });
-document.getElementById('txidInput').addEventListener('input',function(){ let tx=this.value.trim(); if(tx.length>=64){ quickPostTxid(); } });
-async function checkOneTxid(txid){ /* for compatibility - refresh single */ let data=await fetchTxidData(txid); document.getElementById('txidResult').innerHTML=`TXID ${txid.substring(0,12)}... — $${data.amountUsd.toLocaleString()} • ${data.status}`; }
-function startAutoCheck(){ if(autoCheckTimer) clearInterval(autoCheckTimer); if(txidHistory.length===0) return; autoCheckTimer=setInterval(()=>{ refreshAllTxids(); },10000); document.getElementById('txidResult').innerHTML+=" <br><span style='color:#00ff88'>● Real-time ON — refresh every 10s</span>"; }
-function stopAutoCheck(){ if(autoCheckTimer) clearInterval(autoCheckTimer); autoCheckTimer=null; document.getElementById('txidResult').innerHTML+="<br><span style='color:#888'>■ Auto-check STOPPED</span>"; }
-
-// REAL BTC AUTO-BALANCE
-async function autoPasteBtcAddr(){ try{ let t=await navigator.clipboard.readText(); if(!t){alert("Walang laman clipboard.");return;} document.getElementById('realBtcInput').value=t.trim(); fetchBtcBalance(t.trim()); }catch(e){ document.getElementById('realBtcInput').focus(); } }
-document.getElementById('realBtcInput').addEventListener('paste',()=>{ setTimeout(()=>{ let v=document.getElementById('realBtcInput').value.trim(); if(v) fetchBtcBalance(v); },100); });
-document.getElementById('realBtcInput').addEventListener('input',function(){ let v=this.value.trim(); if(v.length>=30 && (v.startsWith('bc1')||v.startsWith('1')||v.startsWith('3'))){ fetchBtcBalance(v); } });
-async function fetchBtcBalance(addr){
-  let box=document.getElementById('btcBalanceResult'); let now=new Date().toLocaleTimeString();
-  if(!addr||addr.length<26){ box.innerHTML=`Balance: <b style="color:#ff6b6b">Invalid address</b>`; return; }
-  box.innerHTML=`Balance: <b style="color:#d4af37">Checking ${addr.substring(0,14)}...</b><br>Last: ${now}`;
-  try{ let res=await fetch(`https://mempool.space/api/address/${addr}`); if(!res.ok){ box.innerHTML=`Balance: <b style="color:#ff6b6b">0 BTC — No history yet</b><br>Address: ${addr}`; return; } let data=await res.json(); let balanceSats=(data.chain_stats.funded_txo_sum||0)-(data.chain_stats.spent_txo_sum||0); let balanceBtc=balanceSats/100000000; let valueUsd=balanceBtc*livePrices.BTC; localStorage.setItem('gelo_real_btc',addr); document.getElementById('realBtcAddr').innerText=addr; document.getElementById('autoBtcBalance').innerText=balanceBtc.toFixed(8)+" BTC (≈ $"+valueUsd.toLocaleString(undefined,{maximumFractionDigits:2})+")"; let idx=myCoins.findIndex(c=>c.symbol==='BTC'); if(idx>=0){ myCoins[idx].amount=balanceBtc; myCoins[idx].name="Bitcoin (Auto)"; } else { myCoins.push({name:"Bitcoin (Auto)",symbol:"BTC",amount:balanceBtc,price:livePrices.BTC}); } renderCoins(); box.innerHTML=`Balance: <b style="color:#00ff88">✅ ${balanceBtc.toFixed(8)} BTC</b> • $${valueUsd.toLocaleString(undefined,{maximumFractionDigits:2})}<br>Tx: ${data.chain_stats.tx_count} • Last: ${now}<br><span style="color:#00ff88">✔ Auto-updated sa My Coins!</span>`; }catch(e){ box.innerHTML=`Balance: <b style="color:#888">Offline</b> • Try Refresh`; }
-}
-function saveRealBtc(){ let v=document.getElementById('realBtcInput').value.trim(); if(!v){alert("Lagay mo muna bc1q... address!");return;} fetchBtcBalance(v); }
-function refreshBtcBalance(){ let v=document.getElementById('realBtcInput').value.trim()||localStorage.getItem('gelo_real_btc')||""; if(!v){alert("Wala pang address.");return;} fetchBtcBalance(v); }
-
-// BRAND
-function setBrand(mode){ localStorage.setItem('gelo_brand',mode); let title=document.getElementById('brandTitle'),tag=document.getElementById('brandTagline'),bI=document.getElementById('btnIntl'),bL=document.getElementById('btnLocal'),foot=document.getElementById('footerBrand'); if(mode==='international'){ document.title="Ellinar Quantum Wallet"; title.innerHTML="<span>ELLINAR</span><br>Quantum Wallet"; tag.innerText="International: Ellinar • Learn Crypto From Zero To Pro"; foot.innerText="Ellinar International"; bI.classList.add('active'); bL.classList.remove('active'); } else { document.title="Gelo Quantum Wallet"; title.innerHTML="<span>GELO</span><br>Quantum Wallet"; tag.innerText="Local: Gelo • Walang Boss, Walang Tinatago • Para sa Pinas"; foot.innerText="Gelo Local — Para sa Pinas"; bL.classList.add('active'); bI.classList.remove('active'); } }
-let saved=localStorage.getItem('gelo_wallet_coins_v4'); if(saved){myCoins=JSON.parse(saved);} let savedBtc=localStorage.getItem('gelo_real_btc'); if(savedBtc){document.getElementById('realBtcAddr').innerText=savedBtc; document.getElementById('realBtcInput').value=savedBtc; fetchBtcBalance(savedBtc);} let savedBrand=localStorage.getItem('gelo_brand')||'international'; setBrand(savedBrand); renderCoins(); renderTxidList();
-async function fetchLive(){ try{ let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd'); let d=await r.json(); livePrices.BTC=d.bitcoin.usd; document.getElementById('liveBtc').innerText="$"+livePrices.BTC.toLocaleString(); renderCoins(); renderTxidList(); }catch(e){ document.getElementById('liveBtc').innerText="$"+livePrices.BTC.toLocaleString()+" (Offline)"; } }
-fetchLive(); setInterval(fetchLive,60000);
-<script src="app.js"></script>
+async function fetchLive(){try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd');let d=await r.json();if(d.bitcoin)livePrice.BTC=d.bitcoin.usd;if(d.ethereum)livePrice.ETH=d.ethereum.usd;if(d.solana)livePrice.SOL=d.solana.usd;document.getElementById('liveBtc').innerText="$"+livePrice.BTC.toLocaleString();renderCoins();}catch(e){document.getElementById('liveBtc').innerText="$41,000 (offline)";}}
+async function saveRealBtc(){let v=document.getElementById('realBtcInput').value.trim();if(!v){alert("Lagay mo muna bc1q address");return;}document.getElementById('btcBalanceResult').innerHTML='Balance: <b style="color:#d4af37">Checking '+v.substring(0,14)+'...</b>';try{let res=await fetch('https://mempool.space/api/address/'+v);let d=await res.json();let bal=(d.chain_stats.funded_txo_sum-d.chain_stats.spent_txo_sum)/100000000;document.getElementById('btcBalanceResult').innerHTML='Balance: <b style="color:#00ff88">'+bal.toFixed(8)+' BTC ≈ $'+(bal*livePrice.BTC).toFixed(2)+'</b><br>Address: '+v.substring(0,20)+'...';}catch(e){document.getElementById('btcBalanceResult').innerHTML='Balance: <b style="color:#ff6b6b">Hindi ma-check. Check address.</b>';}}
+document.getElementById('txidInput').addEventListener('paste',()=>{setTimeout(()=>{let v=document.getElementById('txidInput').value.trim();if(v)quickPostTxid();},100);});
+document.getElementById('realBtcInput').addEventListener('paste',()=>{setTimeout(()=>{let v=document.getElementById('realBtcInput').value.trim();if(v)saveRealBtc();},100);});
+renderCoins();renderTxidList();fetchLive();fetchMempool();setInterval(fetchLive,60000);setInterval(fetchMempool,60000);
+</script>
 </body>
 </html>
