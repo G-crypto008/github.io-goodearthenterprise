@@ -1,0 +1,15 @@
+# Author: Angelo Llanera Ranille
+# Project: Good Earth Enterprise
+# Repo: G-crypto008/github.io-goodearthenterprise
+# Archive: csv.html - my own archive
+
+prefix=/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: goodearthenterprise
+Description: Good Earth Enterprise - Simple, verifiable building blocks by Angelo Llanera Ranille
+Version: 1.0.0
+Libs: -L${libdir} -lgoodearthenterprise
+Cflags: -I${includedir}
