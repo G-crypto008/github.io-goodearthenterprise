@@ -1,3 +1,5 @@
+const GEE = { asn: "GEE-ARCHIVE", owner: "Good Earth Enterprise — Archive Curator" };
+const META = [["AS32934","Meta Platforms, Inc."],["AS63293","Meta (CDN Network)"]];
 const DATA = [
 ["AS13335","Cloudflare, Inc."],["AS395403","IBM"],["AS16276","OVH SAS"],["AS19551","Incapsula Inc"],
 ["AS22822","Edgio (Limelight)"],["AS12989","Black HOST Ltd"],["AS33438","Datum"],["AS54113","Fastly, Inc."],
@@ -38,21 +40,31 @@ const DATA = [
 ["AS23393","NuCDN LLC"],["AS136907","Huawei Cloud"],["AS36040","Google (Global Cache)"],
 ["AS57363","CDNvideo LLC"],["AS21030","Cluster LLC"]
 ];
-const FILTERS = ["All","Meta","Cloudflare","Google","Amazon","Apple","Telegram","Netflix"];
+const FILTERS = ["All","Good Earth","Meta","Cloudflare","Google","Amazon","Apple","Telegram","Netflix"];
 let active = "All";
-function buildFilters(){ document.getElementById("filters").innerHTML = FILTERS.map(f=>`<button class="${f===active?'active':''}" onclick="setFilter('${f}')">${f}</button>`).join(""); }
-function setFilter(f){ active=f; buildFilters(); render(); }
+const filtersEl = document.getElementById("filters");
+function buildFilters(){ filtersEl.innerHTML = FILTERS.map(f=>`<button class="${f===active?'active':''}" onclick="setFilter('${f}')">${f}</button>`).join(""); }
+function setFilter(f){ active = f; buildFilters(); render(); }
+function isMeta(owner){ return owner.toLowerCase().includes("meta"); }
 function render(){
-  const q = (document.getElementById("q")?.value||"").toLowerCase();
-  const out = DATA.filter(([asn,owner])=>{
-    const mq = asn.toLowerCase().includes(q) || owner.toLowerCase().includes(q);
-    const mf = active==="All" || owner.toLowerCase().includes(active.toLowerCase());
-    return mq && mf;
+  const q = document.getElementById("q").value.toLowerCase();
+  let rows = [];
+  if(active==="Good Earth" || "good earth enterprise".includes(q) || q==="gee"){ rows.push([GEE.asn, GEE.owner, "gee-row"]); }
+  const filtered = DATA.filter(([asn,owner])=>{
+    const mf = active==="All" || active==="Good Earth" ? true : owner.toLowerCase().includes(active.toLowerCase());
+    const qMatch = q==="" || asn.toLowerCase().includes(q) || owner.toLowerCase().includes(q) || (q.includes("good earth") && active==="Good Earth");
+    return qMatch && mf;
   });
-  document.getElementById("count").textContent = `${out.length} / ${DATA.length} results`;
-  document.getElementById("list").innerHTML = out.map(([asn,owner],i)=>`
-    <div class="card"><div class="asn">${asn}</div><div class="owner">${owner}</div>
-    <div class="meta">#${i+1} · CDN · bgp.tools · Good Earth Enterprise Archive</div>
-    <a href="https://bgp.tools/as/${asn.replace("AS","")}" target="_blank" rel="noopener">View on bgp.tools →</a></div>`).join("");
+  filtered.forEach(([asn,owner])=> rows.push([asn,owner, isMeta(owner)?"meta-row":""]));
+  if(active==="Good Earth" && q==="") rows = [[GEE.asn,GEE.owner,"gee-row"]];
+  if(active==="Meta") rows = META.map(([a,o])=>[a,o,"meta-row"]);
+  document.getElementById("count").textContent = `${rows.length} results · Good Earth Enterprise Archive`;
+  document.getElementById("list").innerHTML = rows.map(([asn,owner,cls],i)=>`
+    <div class="card ${cls}">
+      <div class="asn">${asn}</div>
+      <div class="owner">${owner}</div>
+      <div class="meta">#${i+1} · CDN · bgp.tools · Good Earth Enterprise Archive</div>
+      ${asn.startsWith("AS") ? `<a href="https://bgp.tools/as/${asn.replace("AS","")}" target="_blank" rel="noopener">View on bgp.tools →</a>` : ""}
+    </div>`).join("");
 }
 buildFilters(); render();
