@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitcoin Live — Good Earth Enterprise</title>
+<style>
+body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:20px}
+.card{background:#111;border:1px solid #333;border-radius:16px;padding:24px;max-width:480px;margin:20px auto}
+.price{font-size:42px;color:#f5c518;font-weight:bold}
+.label{color:#aaa;font-size:12px;letter-spacing:2px}
+.btn{display:inline-block;background:#f5c518;color:#000;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold;margin-top:16px}
+a{color:#f5c518}
+</style>
+</head>
+<body>
+<h1>🌍 GOOD EARTH ENTERPRISE</h1>
+<p>Bitcoin Live — Powered by Mempool FREE API</p>
+
+<div class="card">
+<p class="label">BITCOIN PRICE NOW</p>
+<div class="price" id="btcPrice">Loading...</div>
+<p id="btcPhp">Loading PHP...</p>
+<p style="color:#888;font-size:13px">Source: mempool.space • Free API • No Key Needed</p>
+</div>
+
+<a class="btn" href="index.html">⬅ Back to Main</a>
+<p style="margin-top:20px"><a href="https://mempool.space" target="_blank">View on Mempool.space ↗</a></p>
+
+<script>
+async function loadPrice(){
+  try{
+    const res = await fetch('https://mempool.space/api/v1/prices');
+    const data = await res.json();
+    const usd = data.USD;
+    document.getElementById('btcPrice').innerText = '$' + usd.toLocaleString();
+    const php = usd * 58.74;
+    document.getElementById('btcPhp').innerText = '≈ ₱' + Math.round(php).toLocaleString() + ' PHP';
+  } catch(e){
+    document.getElementById('btcPrice').innerText = 'Offline';
+    document.getElementById('btcPhp').innerText = 'Check your internet';
+  }
+}
+loadPrice();
+setInterval(loadPrice, 60000);
+</script>
+</body>
+</html>
