@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaction Tracker — Good Earth Enterprise</title>
+<style>
+body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:20px}
+.card{background:#111;border:1px solid #333;border-radius:16px;padding:24px;max-width:560px;margin:20px auto}
+.label{color:#aaa;font-size:12px;letter-spacing:2px}
+.big{font-size:28px;color:#f5c518;font-weight:bold}
+.small{color:#888;font-size:13px}
+.btn{display:inline-block;background:#f5c518;color:#000;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold;margin-top:16px;border:none;cursor:pointer}
+.btn-white{background:#fff}
+input{width:90%;padding:14px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;font-size:14px;text-align:center}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222;text-align:left}
+.row b{color:#f5c518;text-align:right;word-break:break-all}
+a{color:#f5c518}
+.status{font-size:20px;font-weight:bold;padding:10px;border-radius:12px;margin:10px 0}
+.confirmed{background:#0a3d1a;color:#4ade80}
+.pending{background:#3d2a00;color:#f5c518}
+</style>
+</head>
+<body>
+<h1>🌍 GOOD EARTH ENTERPRISE</h1>
+<p>Transaction Tracker — Live from Mempool FREE API</p>
+
+<div class="card">
+<p class="label">🔍 TRACK YOUR BITCOIN TRANSACTION</p>
+<p class="small">Paste your Transaction ID (TXID) below</p>
+<input id="txInput" placeholder="Paste TXID here — e.g. 4ef5c6..." />
+<br>
+<button class="btn" onclick="trackTx()">🔍 Track Transaction</button>
+<p class="small">Example TXID from Mempool:<br>4ef5c6a4cbf7e6c98edff7a5adbc2a5d23bc8a5f4a9a3a2d0a0d0a0d0a0d0a0d0</p>
+</div>
+
+<div class="card" id="resultCard" style="display:none">
+<p class="label">📄 TRANSACTION RESULT</p>
+<div id="statusBox" class="status pending">Checking...</div>
+<div class="row"><span>TXID</span><b id="rTxid">...</b></div>
+<div class="row"><span>Status</span><b id="rStatus">...</b></div>
+<div class="row"><span>Block Height</span><b id="rBlock">...</b></div>
+<div class="row"><span>Fee Paid</span><b id="rFee">...</b></div>
+<div class="row"><span>Fee Rate</span><b id="rFeeRate">...</b></div>
+<div class="row"><span>Amount Sent</span><b id="rAmount">...</b></div>
+<div class="row"><span>Confirmations</span><b id="rConf">...</b></div>
+<p class="small" id="rEta">...</p>
+<p><a id="rLink" href="#" target="_blank">View on Mempool.space ↗</a></p>
+</div>
+
+<a class="btn btn-white" href="index.html">⬅ Back to Main</a>
+<p style="margin-top:10px"><a class="btn" href="mempool.html">🚦 Mempool Live</a></p>
+
+<script>
+async function trackTx(){
+  const txid = document.getElementById('txInput').value.trim();
+  if(!txid){ alert('Please paste a TXID first, pre!'); return; }
+  const card = document.getElementById('resultCard');
+  card.style.display = 'block';
+  document.getElementById('statusBox').innerText = 'Loading...';
+  document.getElementById('statusBox').className = 'status pending';
+
+  try{
+    const res = await fetch('https://mempool.space/api/tx/' + txid);
+    if(!res.ok){ throw new Error('Not found'); }
+    const tx = await res.json();
+
+    document.getElementById('rTxid').innerText = tx.txid.slice(0,16) + '...';
+    document.getElementById('rFee').innerText = tx.fee.toLocaleString() + ' sats ($' + (tx.fee * 0.00045686).toFixed(2) + ')';
+    document.getElementById('rFeeRate').innerText = tx.feeRate?.toFixed(2) + ' sat/vB' || '...';
+
+    let totalOut = 0;
+    tx.vout.forEach(o => totalOut += o.value);
+    document.getElementById('rAmount').innerText = (totalOut/100000000).toFixed(8) + ' BTC';
+
+    if(tx.status && tx.status.confirmed){
+      document.getElementById('statusBox').innerText = '✅ CONFIRMED';
+      document.getElementById('statusBox').className = 'status confirmed';
+      document.getElementById('rStatus').innerText = 'Confirmed';
+      document.getElementById('rBlock').innerText = '#' + tx.status.block_height.toLocaleString();
+      document.getElementById('rConf').innerText = '1+ Confirmation';
+      document.getElementById('rEta').innerText = 'This transaction is already in a block. Safe!';
+    } else {
+      document.getElementById('statusBox').innerText = '⏳ PENDING — IN MEMPOOL';
+      document.getElementById('statusBox').className = 'status pending';
+      document.getElementById('rStatus').innerText = 'Pending';
+      document.getElementById('rBlock').innerText = 'Not yet in block';
+      document.getElementById('rConf').innerText = '0 — Waiting';
+      document.getElementById('rEta').innerText = 'ETA: Depends on fee rate. Higher fee = faster. Check Mempool Live for current fees.';
+    }
+    document.getElementById('rLink').href = 'https://mempool.space/tx/' + txid;
+
+  } catch(e){
+    document.getElementById('statusBox').innerText = '❌ NOT FOUND';
+    document.getElementById('rStatus').innerText = 'Invalid TXID or not yet seen';
+    document.getElementById('rEta').innerText = 'Check your TXID — copy it exactly from your wallet.';
+  }
+}
+</script>
+</body>
+</html>
