@@ -27,6 +27,8 @@ a{color:#f5c518}
 .bento-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:14px;text-align:left}
 .bento-box b{font-size:20px;color:#f5c518}
 canvas{width:100%;height:100px;background:#0a0a0a;border-radius:12px;margin-top:10px}
+.log{background:#0a0a0a;border-radius:12px;padding:12px;text-align:left;font-family:monospace;font-size:12px;max-height:120px;overflow-y:auto;margin-top:12px}
+.log p{margin:4px 0;color:#22c55e}
 </style>
 </head>
 <body>
@@ -45,6 +47,22 @@ canvas{width:100%;height:100px;background:#0a0a0a;border-radius:12px;margin-top:
 <a class="btn" href="https://github.com/G-crypto008" target="_blank" style="background:#000;color:#f5c518">💬 Join GEE POOL Waitlist</a>
 </div>
 
+<!-- GEE MINER V1 — OUR OWN MINER -->
+<div class="card" style="border:2px solid #22c55e;box-shadow:0 0 40px rgba(34,197,94,0.25);">
+<p class="label"><span class="live-dot">●</span> GEE MINER V1 — OUR OWN MINER • LIVE</p>
+<h2 style="color:#22c55e;margin:5px 0;">⛏️ GEE MINER</h2>
+<p class="small">Built by G-crypto008 • Good Earth Enterprise • Philippines 🇵🇭</p>
+<div class="bento">
+<div class="bento-box"><p class="small" style="margin:0;">⚡ HASHRATE</p><b id="geeMinerHash" style="color:#22c55e;">0.00 KH/s</b><p class="small" style="margin:5px 0 0;">CPU Mode • Demo</p></div>
+<div class="bento-box"><p class="small" style="margin:0;">✅ SHARES</p><b id="geeMinerShares" style="color:#22c55e;">0</b><p class="small" style="margin:5px 0 0;">Accepted</p></div>
+<div class="bento-box"><p class="small" style="margin:0;">👷 WORKER</p><b style="font-size:14px;">G-crypto008.gee001</b><p class="small" style="margin:5px 0 0;">GEE POOL Testnet</p></div>
+<div class="bento-box"><p class="small" style="margin:0;">🏆 STATUS</p><b id="geeMinerStatus" style="color:#f5c518;font-size:16px;">STOPPED</b><p class="small" style="margin:5px 0 0;">Press START</p></div>
+</div>
+<button id="geeMinerBtn" onclick="toggleGeeMiner()" style="width:100%;background:#22c55e;color:#000;padding:14px;border:none;border-radius:999px;font-weight:bold;cursor:pointer;box-shadow:0 0 20px rgba(34,197,94,0.4);">▶️ START GEE MINER</button>
+<div class="log" id="geeMinerLog"><p>🌍 GEE MINER V1 ready...</p><p>👷 Worker: G-crypto008.gee001</p><p>💡 Press START to begin mining (Demo Mode)</p></div>
+<p class="small" style="margin-top:10px;">GEE Miner V1 — Web Demo Miner • Real CPU Miner (Python) coming in V2 • Made in Philippines 🇵🇭</p>
+</div>
+
 <!-- GEE POOL — 2026 FUTURIST BENTO -->
 <div class="card" style="border:1px solid #f5c518;box-shadow:0 0 40px rgba(245,197,24,0.3);">
 <p class="label"><span class="live-dot">●</span> GEE POOL — 2026 FUTURIST • LIVE</p>
@@ -61,7 +79,7 @@ canvas{width:100%;height:100px;background:#0a0a0a;border-radius:12px;margin-top:
 <p class="small" style="text-align:left;">Live from Mempool • Auto-updates every 60s • GEE POOL will appear here soon!</p>
 <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:14px;margin-top:14px;text-align:left;">
 <p style="margin:0 0 8px;"><b>🧮 GEE Calculator — 2026</b></p>
-<p class="small" style="margin:0 0 8px;">Ilagay mo hashrate mo — estimate ng daily kita:</p>
+<p class="small" style="margin:0 0 8px;">Enter your hashrate — see your estimated daily earnings:</p>
 <p class="small">Your Hashrate (TH/s):</p>
 <input id="geeHash" type="number" value="100" style="width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;box-sizing:border-box;margin:5px 0;">
 <button onclick="calcGee()" style="width:100%;background:linear-gradient(135deg,#f5c518,#ff8c00);color:#000;padding:12px;border:none;border-radius:999px;font-weight:bold;cursor:pointer;">⚡ Calculate Daily Revenue</button>
@@ -152,6 +170,51 @@ canvas{width:100%;height:100px;background:#0a0a0a;border-radius:12px;margin-top:
 <script>
 function timeAgo(ts){ const mins = Math.floor((Date.now()/1000 - ts)/60); if(mins < 1) return 'Just now'; if(mins < 60) return mins + ' min ago'; return Math.floor(mins/60) + 'h ' + (mins%60) + 'm ago'; }
 function poolEmoji(name){ if(name.includes('Foundry')) return '🥇'; if(name.includes('AntPool')) return '🟢'; if(name.includes('F2Pool')) return '🔵'; if(name.includes('ViaBTC')) return '🟠'; if(name.includes('Binance')) return '🟡'; if(name.includes('MARA')) return '⚫'; if(name.includes('Braiins')) return '🧠'; if(name.includes('Luxor')) return '💎'; if(name.includes('SBI')) return '🇯🇵'; if(name.includes('EMCD')) return '⚡'; if(name.includes('SECPOOL')) return '🟣'; if(name.includes('Penguin')) return '🐧'; if(name.includes('GEE')) return '🌍'; return '⛏️'; }
+
+// GEE MINER V1 — Web Demo
+let geeMining = false;
+let geeShares = 0;
+let geeHashes = 0;
+let geeMinerTimer = null;
+function geeLog(msg){
+  const log = document.getElementById('geeMinerLog');
+  const p = document.createElement('p');
+  p.innerText = msg;
+  log.appendChild(p);
+  log.scrollTop = log.scrollHeight;
+}
+function toggleGeeMiner(){
+  const btn = document.getElementById('geeMinerBtn');
+  const status = document.getElementById('geeMinerStatus');
+  if(!geeMining){
+    geeMining = true;
+    btn.innerText = '⏸️ STOP GEE MINER';
+    btn.style.background = '#f5c518';
+    status.innerText = 'MINING';
+    status.style.color = '#22c55e';
+    geeLog('▶️ GEE MINER STARTED...');
+    geeLog('⛏️ Connecting to GEE POOL Testnet...');
+    geeLog('👷 Worker: G-crypto008.gee001 connected!');
+    geeMinerTimer = setInterval(()=>{
+      geeHashes += Math.floor(Math.random()*8000)+2000;
+      document.getElementById('geeMinerHash').innerText = (geeHashes/1000).toFixed(2) + ' KH/s';
+      if(Math.random() > 0.6){
+        geeShares++;
+        document.getElementById('geeMinerShares').innerText = geeShares;
+        geeLog('✅ Share Accepted! #' + geeShares + ' | Hash: ' + Math.random().toString(16).slice(2,10) + '...');
+      }
+    }, 1000);
+  } else {
+    geeMining = false;
+    clearInterval(geeMinerTimer);
+    btn.innerText = '▶️ START GEE MINER';
+    btn.style.background = '#22c55e';
+    status.innerText = 'STOPPED';
+    status.style.color = '#f5c518';
+    geeLog('🛑 GEE MINER STOPPED. Total Shares: ' + geeShares);
+  }
+}
+
 async function loadGee2026(){
   try{
     const r = await fetch('https://mempool.space/api/v1/prices');
