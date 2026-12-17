@@ -25,49 +25,6 @@ a{color:#f5c518}
 </style>
 </head>
 <body>
-  <!-- GEE POOL — PRIVATE GATE (Privacy-Safe) -->
-<!-- IMPORTANT: No phone, no email, no sensitive data in this file. -->
-<!-- Sensitive details are shared ONLY via private Messenger after approval. -->
-<div id="poolGate" style="position:fixed; inset:0; background:#0a0a0a; z-index:9999; overflow-y:auto; padding:20px; box-sizing:border-box;">
-<div style="max-width:500px; margin:30px auto; background:#111; border:2px solid #f5c518; border-radius:20px; padding:24px; text-align:center;">
-<p style="font-size:50px; margin:0;">🔒</p>
-<h2 style="color:#f5c518; margin:10px 0;">GEE POOL IS PRIVATE</h2>
-<p style="color:#aaa; font-size:14px;">Access is by approval only.<br>Message the founder privately first.</p>
-
-<div style="background:#1a1a1a; border-radius:12px; padding:14px; text-align:left; margin:16px 0;">
-<p style="margin:0 0 8px;"><b>📩 How to get access:</b></p>
-<p style="margin:0; font-size:14px; color:#ccc;">1. Type your name & reason<br>2. Click Messenger below<br>3. Send your request privately<br>4. Wait for approval from founder</p>
-</div>
-
-<p style="margin:10px 0 5px; font-weight:bold;">Angelo Llanera Ranille</p>
-<p style="margin:0 0 14px; color:#aaa; font-size:13px;">Founder, GEE POOL • Good Earth Enterprise</p>
-
-<p style="text-align:left; margin:0 0 5px; font-size:13px; color:#aaa;">Your Name:</p>
-<input id="gateName" type="text" placeholder="Your name" autocomplete="name" style="width:100%; padding:12px; border-radius:10px; border:1px solid #333; background:#222; color:#fff; box-sizing:border-box; margin-bottom:10px;">
-
-<p style="text-align:left; margin:0 0 5px; font-size:13px; color:#aaa;">Why do you want to join?</p>
-<textarea id="gateReason" placeholder="Short reason only — no sensitive info here" style="width:100%; height:70px; padding:12px; border-radius:10px; border:1px solid #333; background:#222; color:#fff; box-sizing:border-box;"></textarea>
-
-<a id="msgBtn" href="https://m.me/angelo.ranille.1" target="_blank" rel="noopener" onclick="prepareMsg()" style="display:block; background:#0084ff; color:#fff; padding:14px; border-radius:999px; text-decoration:none; font-weight:bold; margin-top:14px;">💬 Request Access via Messenger</a>
-
-<button onclick="alreadyMessaged()" style="width:100%; background:#f5c518; color:#000; padding:14px; border:none; border-radius:999px; font-weight:bold; font-size:15px; margin-top:10px; cursor:pointer;">✅ I Already Messaged You</button>
-
-<p style="font-size:12px; color:#888; margin-top:14px;">🔐 Privacy Notice: Do NOT type passwords, wallet keys, or private info here.<br>This form only prepares a Messenger message. No data is saved on this site.<br>By entering, you agree to keep private details private.</p>
-</div>
-</div>
-
-<script>
-function prepareMsg(){
-  var name = document.getElementById('gateName').value.trim() || 'New Member';
-  var reason = document.getElementById('gateReason').value.trim() || 'Gusto ko sumali sa GEE POOL';
-  // Limit length for safety
-  reason = reason.slice(0, 200);
-  var text = 'Hi G-crypto008! Ako si ' + name + '. Requesting access to GEE POOL. Reason: ' + reason;
-  document.getElementById('msgBtn').href = 'https://m.me/angelo.ranille.1?text=' + encodeURIComponent(text);
-}
-function alreadyMessaged(){
-  var name = document.getElementById('gateName').value.trim();
-  if(!name){ alert('Lagay mo muna name mo para alam ni founder kung sino ka.'); return;
 <h1>🌍 GOOD EARTH ENTERPRISE</h1>
 <p>GEE POOL — Our Own Mining Pool Brand</p>
 
@@ -127,50 +84,26 @@ function alreadyMessaged(){
 <div style="margin-top:14px;padding:14px;background:linear-gradient(135deg,#f5c518,#ff8c00);color:#000;border-radius:12px;font-weight:bold">⛏️ #13 GEE POOL — COMING SOON<br><span style="font-weight:normal;font-size:13px">Santa Maria, Bulacan 🇵🇭 • Join Waitlist — Be Early!</span></div>
 </div>
 
-<!-- JOIN -->
-  <!-- LIVE WEBSITES — ALL POOLS -->
+<!-- LIVE WEBSITES — ALL POOLS -->
 <div class="card">
 <p class="label">🌐 LIVE WEBSITES — VISIT ALL TOP POOLS</p>
 <p class="small">Click to visit official site — Live links</p>
-
-<p style="text-align:left; margin-top:14px;"><b>🥇 Foundry USA</b><br>
-<a class="btn" href="https://foundrydigital.com" target="_blank" style="padding:8px 16px; font-size:13px;">🌐 Visit Foundry USA ↗</a></p>
-
-<p style="text-align:left;"><b>🟢 AntPool</b><br>
-<a class="btn" href="https://www.antpool.com" target="_blank" style="background:#22c55e; padding:8px 16px; font-size:13px;">🌐 Visit AntPool ↗</a></p>
-
-<p style="text-align:left;"><b>🔵 F2Pool</b><br>
-<a class="btn" href="https://www.f2pool.com" target="_blank" style="background:#00c8ff; padding:8px 16px; font-size:13px;">🌐 Visit F2Pool ↗</a></p>
-
-<p style="text-align:left;"><b>🟠 ViaBTC</b><br>
-<a class="btn" href="https://www.viabtc.com" target="_blank" style="background:#ff7a00; padding:8px 16px; font-size:13px;">🌐 Visit ViaBTC ↗</a></p>
-
-<p style="text-align:left;"><b>🟡 Binance Pool</b><br>
-<a class="btn" href="https://pool.binance.com" target="_blank" style="background:#f0b90b; padding:8px 16px; font-size:13px;">🌐 Visit Binance Pool ↗</a></p>
-
-<p style="text-align:left;"><b>⚫ MARA Pool</b><br>
-<a class="btn" href="https://www.mara.com" target="_blank" style="background:#333; color:#fff; padding:8px 16px; font-size:13px;">🌐 Visit MARA ↗</a></p>
-
-<p style="text-align:left;"><b>🧠 Braiins Pool</b><br>
-<a class="btn" href="https://braiins.com/pool" target="_blank" style="background:#fff; color:#000; padding:8px 16px; font-size:13px;">🌐 Visit Braiins Pool ↗</a></p>
-
-<p style="text-align:left;"><b>💎 Luxor Pool</b><br>
-<a class="btn" href="https://luxor.tech" target="_blank" style="background:#a78bfa; padding:8px 16px; font-size:13px;">🌐 Visit Luxor ↗</a></p>
-
-<p style="text-align:left;"><b>🇯🇵 SBI Crypto</span></b><br>
-<a class="btn" href="https://www.sbikrypto.com" target="_blank" style="background:#e60012; padding:8px 16px; font-size:13px;">🌐 Visit SBI Crypto ↗</a></p>
-
-<p style="text-align:left;"><b>⚡ EMCD Pool</b><br>
-<a class="btn" href="https://emcd.io" target="_blank" style="background:#00b4d8; padding:8px 16px; font-size:13px;">🌐 Visit EMCD ↗</a></p>
-
-<p style="text-align:left;"><b>🟣 SECPOOL</b><br>
-<a class="btn" href="https://mempool.space/mining/pool/secpool" target="_blank" style="background:#8b5cf6; padding:8px 16px; font-size:13px;">📊 View SECPOOL on Mempool ↗</a></p>
-
-<p style="text-align:left;"><b>🐧 Penguin</b><br>
-<a class="btn" href="https://mempool.space/mining/pool/penguin" target="_blank" style="background:#fff; color:#000; padding:8px 16px; font-size:13px;">📊 View Penguin on Mempool ↗</a></p>
-
+<p style="text-align:left; margin-top:14px;"><b>🥇 Foundry USA</b><br><a class="btn" href="https://foundrydigital.com" target="_blank" style="padding:8px 16px; font-size:13px;">🌐 Visit Foundry USA ↗</a></p>
+<p style="text-align:left;"><b>🟢 AntPool</b><br><a class="btn" href="https://www.antpool.com" target="_blank" style="background:#22c55e; padding:8px 16px; font-size:13px;">🌐 Visit AntPool ↗</a></p>
+<p style="text-align:left;"><b>🔵 F2Pool</b><br><a class="btn" href="https://www.f2pool.com" target="_blank" style="background:#00c8ff; padding:8px 16px; font-size:13px;">🌐 Visit F2Pool ↗</a></p>
+<p style="text-align:left;"><b>🟠 ViaBTC</b><br><a class="btn" href="https://www.viabtc.com" target="_blank" style="background:#ff7a00; padding:8px 16px; font-size:13px;">🌐 Visit ViaBTC ↗</a></p>
+<p style="text-align:left;"><b>🟡 Binance Pool</b><br><a class="btn" href="https://pool.binance.com" target="_blank" style="background:#f0b90b; padding:8px 16px; font-size:13px;">🌐 Visit Binance Pool ↗</a></p>
+<p style="text-align:left;"><b>⚫ MARA Pool</b><br><a class="btn" href="https://www.mara.com" target="_blank" style="background:#333; color:#fff; padding:8px 16px; font-size:13px;">🌐 Visit MARA ↗</a></p>
+<p style="text-align:left;"><b>🧠 Braiins Pool</b><br><a class="btn" href="https://braiins.com/pool" target="_blank" style="background:#fff; color:#000; padding:8px 16px; font-size:13px;">🌐 Visit Braiins Pool ↗</a></p>
+<p style="text-align:left;"><b>💎 Luxor Pool</b><br><a class="btn" href="https://luxor.tech" target="_blank" style="background:#a78bfa; padding:8px 16px; font-size:13px;">🌐 Visit Luxor ↗</a></p>
+<p style="text-align:left;"><b>🇯🇵 SBI Crypto</b><br><a class="btn" href="https://www.sbikrypto.com" target="_blank" style="background:#e60012; padding:8px 16px; font-size:13px;">🌐 Visit SBI Crypto ↗</a></p>
+<p style="text-align:left;"><b>⚡ EMCD Pool</b><br><a class="btn" href="https://emcd.io" target="_blank" style="background:#00b4d8; padding:8px 16px; font-size:13px;">🌐 Visit EMCD ↗</a></p>
+<p style="text-align:left;"><b>🟣 SECPOOL</b><br><a class="btn" href="https://mempool.space/mining/pool/secpool" target="_blank" style="background:#8b5cf6; padding:8px 16px; font-size:13px;">📊 View SECPOOL on Mempool ↗</a></p>
+<p style="text-align:left;"><b>🐧 Penguin</b><br><a class="btn" href="https://mempool.space/mining/pool/penguin" target="_blank" style="background:#fff; color:#000; padding:8px 16px; font-size:13px;">📊 View Penguin on Mempool ↗</a></p>
 <p class="small" style="margin-top:14px">GEE POOL website coming soon — for now, join waitlist above!</p>
 </div>
+
+<!-- JOIN -->
 <div class="card">
 <p class="label">💛 JOIN GEE POOL WAITLIST</p>
 <p style="text-align:left">1. Message G-crypto008 on GitHub<br>2. Say: "I want to join GEE POOL"<br>3. You will be early when we launch<br><br><b>Why GEE POOL?</b><br>Built by the community, for the community. From Philippines, for the world.</p>
@@ -181,41 +114,19 @@ function alreadyMessaged(){
 <p style="margin-top:10px"><a class="btn" href="mempool.html">🚦 Mempool Live</a></p>
 
 <script>
-function timeAgo(ts){
-  const mins = Math.floor((Date.now()/1000 - ts)/60);
-  if(mins < 1) return 'Just now';
-  if(mins < 60) return mins + ' min ago';
-  return Math.floor(mins/60) + 'h ' + (mins%60) + 'm ago';
-}
-function poolEmoji(name){
-  if(name.includes('Foundry')) return '🥇';
-  if(name.includes('AntPool')) return '🟢';
-  if(name.includes('F2Pool')) return '🔵';
-  if(name.includes('ViaBTC')) return '🟠';
-  if(name.includes('Binance')) return '🟡';
-  if(name.includes('MARA')) return '⚫';
-  if(name.includes('Braiins')) return '🧠';
-  if(name.includes('Luxor')) return '💎';
-  if(name.includes('SBI')) return '🇯🇵';
-  if(name.includes('EMCD')) return '⚡';
-  if(name.includes('SECPOOL')) return '🟣';
-  if(name.includes('Penguin')) return '🐧';
-  if(name.includes('GEE')) return '🌍';
-  return '⛏️';
-}
+function timeAgo(ts){ const mins = Math.floor((Date.now()/1000 - ts)/60); if(mins < 1) return 'Just now'; if(mins < 60) return mins + ' min ago'; return Math.floor(mins/60) + 'h ' + (mins%60) + 'm ago'; }
+function poolEmoji(name){ if(name.includes('Foundry')) return '🥇'; if(name.includes('AntPool')) return '🟢'; if(name.includes('F2Pool')) return '🔵'; if(name.includes('ViaBTC')) return '🟠'; if(name.includes('Binance')) return '🟡'; if(name.includes('MARA')) return '⚫'; if(name.includes('Braiins')) return '🧠'; if(name.includes('Luxor')) return '💎'; if(name.includes('SBI')) return '🇯🇵'; if(name.includes('EMCD')) return '⚡'; if(name.includes('SECPOOL')) return '🟣'; if(name.includes('Penguin')) return '🐧'; if(name.includes('GEE')) return '🌍'; return '⛏️'; }
 async function loadPool(){
   try{
     const hRes = await fetch('https://mempool.space/api/v1/mining/hashrate/3d');
     const hData = await hRes.json();
     const latest = hData.hashrates[hData.hashrates.length-1];
     document.getElementById('hashrate').innerText = (latest.avgHashrate/1000000000000000000).toFixed(2) + ' EH/s';
-
     const dRes = await fetch('https://mempool.space/api/v1/difficulty-adjustment');
     const d = await dRes.json();
     document.getElementById('difficulty').innerText = (d.currentDifficulty/1000000000000).toFixed(2) + ' T';
     document.getElementById('blockHeight').innerText = '#' + d.currentHeight.toLocaleString();
     document.getElementById('diffAdjust').innerText = d.remainingBlocks + ' blocks left (' + d.difficultyChange.toFixed(2) + '%)';
-
     const pRes = await fetch('https://mempool.space/api/v1/mining/pools/1w');
     const pData = await pRes.json();
     let html = '';
@@ -224,7 +135,6 @@ async function loadPool(){
       html += '<div class="bar"><div class="fill" style="width:' + (pool.share*100).toFixed(1) + '%"></div></div>';
     });
     document.getElementById('poolsList').innerHTML = html;
-
     const bRes = await fetch('https://mempool.space/api/blocks');
     const blocks = await bRes.json();
     let mHtml = '';
