@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mempool Live — Good Earth Enterprise</title>
+<style>
+body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center;padding:20px}
+.card{background:#111;border:1px solid #333;border-radius:16px;padding:24px;max-width:520px;margin:20px auto}
+.big{font-size:38px;color:#f5c518;font-weight:bold}
+.label{color:#aaa;font-size:12px;letter-spacing:2px}
+.small{color:#888;font-size:13px}
+.btn{display:inline-block;background:#f5c518;color:#000;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold;margin-top:16px}
+a{color:#f5c518}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222;text-align:left}
+.row b{color:#f5c518;text-align:right}
+.bar{height:14px;background:#222;border-radius:999px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:#f5c518;width:0%;transition:width 1s}
+</style>
+</head>
+<body>
+<h1>🌍 GOOD EARTH ENTERPRISE</h1>
+<p>Mempool Live — Powered by Mempool FREE API</p>
+
+<!-- MEMPOOL STATUS -->
+<div class="card">
+<p class="label">🚦 MEMPOOL STATUS — TRAFFIC NGAYON</p>
+<div class="big" id="memCount">Loading...</div>
+<p id="memSize">...</p>
+<div class="bar"><div class="fill" id="memBar"></div></div>
+<p class="small" id="memStatus">Checking traffic...</p>
+</div>
+
+<!-- FEES -->
+<div class="card">
+<p class="label">⚡ LIVE FEES</p>
+<div class="row"><span>🚀 Fastest — ~10 min</span><b id="feeFast">...</b></div>
+<div class="row"><span>⏱️ Half Hour — ~30 min</span><b id="feeMed">...</b></div>
+<div class="row"><span>🐢 1 Hour — ~60 min</span><b id="feeSlow">...</b></div>
+<div class="row"><span>💰 Minimum Fee</span><b id="feeMin">...</b></div>
+<p class="small">Unit: sat/vB • Kapag mataas traffic, mataas din fee</p>
+</div>
+
+<!-- BLOCKS -->
+<div class="card">
+<p class="label">🧱 NEXT BLOCKS — SINO MAUUNA?</p>
+<div class="row"><span>Next Block — Fee</span><b id="next1">...</b></div>
+<div class="row"><span>Block +1 — Fee</span><b id="next2">...</b></div>
+<div class="row"><span>Block +2 — Fee</span><b id="next3">...</b></div>
+<p class="small">Estimate lang to, pre — galing sa Mempool</p>
+</div>
+
+<a class="btn" href="index.html">⬅ Back to Main</a>
+<p style="margin-top:10px"><a class="btn" href="btc.html" style="background:#fff">₿ Bitcoin Price</a></p>
+<p style="margin-top:20px"><a href="https://mempool.space" target="_blank">View on Mempool.space ↗</a></p>
+
+<script>
+async function loadMempool(){
+  try{
+    // 1. MEMPOOL INFO
+    const mRes = await fetch('https://mempool.space/api/mempool');
+    const m = await mRes.json();
+    const count = m.count;
+    const sizeMB = (m.vsize / 1000000).toFixed(2);
+    document.getElementById('memCount').innerText = count.toLocaleString() + ' TXs';
+    document.getElementById('memSize').innerText = 'Size: ' + sizeMB + ' MB • Total Fees: ' + (m.total_fee/100000000).toFixed(3) + ' BTC';
+
+    // Traffic bar - 0 to 200k txs = 0 to 100%
+    let pct = Math.min(100, (count / 200000 * 100));
+    document.getElementById('memBar').style.width = pct + '%';
+    let status = '🟢 Maluwag — Mura magpadala ngayon!';
+    if(count > 50000) status = '🟡 Medyo traffic — Medyo mataas fee';
+    if(count > 120000) status = '🔴 Sobrang traffic — Mataas fee ngayon, wait ka muna';
+    document.getElementById('memStatus').innerText = status;
+
+    // 2. FEES
+    const fRes = await fetch('https://mempool.space/api/v1/fees/recommended');
+    const f = await fRes.json();
+    document.getElementById('feeFast').innerText = f.fastestFee + ' sat/vB';
+    document.getElementById('feeMed').innerText = f.halfHourFee + ' sat/vB';
+    document.getElementById('feeSlow').innerText = f.hourFee + ' sat/vB';
+    document.getElementById('feeMin').innerText = f.minimumFee + ' sat/vB';
+
+    // 3. NEXT BLOCKS
+    const bRes = await fetch('https://mempool.space/api/v1/fees/mempool-blocks');
+    const blocks = await bRes.json();
+    if(blocks[0]) document.getElementById('next1').innerText = blocks[0].medianFee.toFixed(0) + ' sat/vB';
+    if(blocks[1]) document.getElementById('next2').innerText = blocks[1].medianFee.toFixed(0) + ' sat/vB';
+    if(blocks[2]) document.getElementById('next3').innerText = blocks[2].medianFee.toFixed(0) + ' sat/vB';
+
+  } catch(e){
+    document.getElementById('memCount').innerText = 'Offline';
+    document.getElementById('memStatus').innerText = 'Check your internet';
+  }
+}
+loadMempool();
+setInterval(loadMempool, 60000);
+</script>
+</body>
+</html>
