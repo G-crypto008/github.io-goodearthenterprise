@@ -41,6 +41,79 @@ a{color:#f5c518}
 </div>
 
 <!-- LIVE NETWORK -->
+  <!-- GEE POOL — SECPOOL STYLE DASHBOARD -->
+<div class="card" style="border:2px solid #f5c518;">
+<p class="label">🌍 GEE POOL — LIVE DASHBOARD • SECPOOL STYLE</p>
+<h2 style="color:#f5c518;margin:5px 0;">GEE POOL</h2>
+<p class="small">Good Earth Enterprise Pool • Santa Maria, Bulacan 🇵🇭</p>
+
+<div style="display:flex;gap:10px;justify-content:space-between;margin:16px 0;text-align:left;">
+<div style="flex:1;background:#1a1a1a;border-radius:12px;padding:12px;">
+<p class="small" style="margin:0;">POOL HASHRATE</p>
+<p style="font-size:22px;color:#f5c518;font-weight:bold;margin:5px 0;">0.00 EH/s</p>
+<p class="small" style="margin:0;">Coming Soon</p>
+</div>
+<div style="flex:1;background:#1a1a1a;border-radius:12px;padding:12px;">
+<p class="small" style="margin:0;">DAILY REVENUE /T</p>
+<p style="font-size:22px;color:#22c55e;font-weight:bold;margin:5px 0;" id="geeDailyRev">$0.00 /T</p>
+<p class="small" style="margin:0;">Live Estimate • BTC</p>
+</div>
+</div>
+
+<div style="display:flex;gap:10px;justify-content:space-between;text-align:left;">
+<div style="flex:1;background:#1a1a1a;border-radius:12px;padding:12px;">
+<p class="small" style="margin:0;">MINERS ONLINE</p>
+<p style="font-size:20px;font-weight:bold;margin:5px 0;" id="geeMiners">0</p>
+<p class="small" style="margin:0;">Waitlist Members</p>
+</div>
+<div style="flex:1;background:#1a1a1a;border-radius:12px;padding:12px;">
+<p class="small" style="margin:0;">STATUS</p>
+<p style="font-size:20px;color:#f5c518;font-weight:bold;margin:5px 0;">COMING SOON</p>
+<p class="small" style="margin:0;">Est. 2026</p>
+</div>
+</div>
+
+<!-- CALCULATOR -->
+<div style="background:#1a1a1a;border-radius:12px;padding:14px;margin-top:16px;text-align:left;">
+<p style="margin:0 0 8px;"><b>🧮 GEE Mining Calculator</b></p>
+<p class="small" style="margin:0 0 8px;">Ilagay mo hashrate mo — estimate ng daily kita:</p>
+<p class="small">Your Hashrate (TH/s):</p>
+<input id="geeHash" type="number" value="100" style="width:100%;padding:10px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;box-sizing:border-box;margin:5px 0;">
+<button onclick="calcGee()" style="width:100%;background:#f5c518;color:#000;padding:12px;border:none;border-radius:999px;font-weight:bold;cursor:pointer;">Calculate Daily Revenue</button>
+<p id="geeCalcResult" style="text-align:center;font-weight:bold;color:#22c55e;margin:10px 0 0;">Enter hashrate to calculate</p>
+<p class="small" style="text-align:center;">Estimate only — based on live BTC price & network difficulty</p>
+</div>
+
+<!-- APP BUTTONS — SECPOOL STYLE -->
+<div style="margin-top:16px;">
+<p class="small">📱 GEE POOL APP — COMING SOON</p>
+<a class="btn" href="https://github.com/G-crypto008" target="_blank" style="background:#000;color:#fff;border:1px solid #333;">🍎 iOS Download — Soon</a>
+<a class="btn" href="https://github.com/G-crypto008" target="_blank" style="background:#22c55e;color:#000;margin-left:5px;">🤖 Android Download — Soon</a>
+</div>
+
+<p class="small" style="margin-top:14px;">Like SECPOOL — Safe & Stable, Your Reliable Choice.<br>GEE POOL — From Philippines, For The World. 🌍</p>
+</div>
+
+<script>
+async function loadGeeDashboard(){
+  try{
+    const r = await fetch('https://mempool.space/api/v1/prices');
+    const p = await r.json();
+    const btc = p.USD;
+    // Simple estimate: ~ 0.00000040 BTC per TH per day at current difficulty — estimate only
+    const perT = 0.00000040 * btc;
+    document.getElementById('geeDailyRev').innerText = '$' + perT.toFixed(4) + ' /T';
+    window.geePerT = perT;
+  }catch(e){}
+}
+function calcGee(){
+  var h = parseFloat(document.getElementById('geeHash').value) || 0;
+  var perT = window.geePerT || 0.0214;
+  var daily = h * perT;
+  document.getElementById('geeCalcResult').innerText = '💰 ~ $' + daily.toFixed(2) + ' / day • ~ $' + (daily*30).toFixed(2) + ' / month';
+}
+loadGeeDashboard();
+</script>
 <div class="card">
 <p class="label">⚡ LIVE BITCOIN NETWORK — HASHRATE</p>
 <div class="big" id="hashrate">Loading...</div>
