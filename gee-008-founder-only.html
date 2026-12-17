@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEE — Private</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+body{background:#0a0a0a;color:#fff;font-family:system-ui;text-align:center;padding:30px}
+.box{max-width:420px;margin:60px auto;background:#111;border:2px solid #f5c518;border-radius:20px;padding:24px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#222;color:#fff;box-sizing:border-box;margin:10px 0}
+button{width:100%;background:#f5c518;color:#000;padding:14px;border:none;border-radius:999px;font-weight:bold;cursor:pointer}
+.small{font-size:12px;color:#888;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="box">
+<p style="font-size:50px;margin:0;">👑</p>
+<h2 style="color:#f5c518;">PRIVATE</h2>
+<p style="color:#aaa;font-size:14px;">Good Earth Enterprise • Founder Only</p>
+<input id="key" type="password" placeholder="Enter founder key" autocomplete="off">
+<button onclick="unlock()">🔓 Unlock</button>
+<p class="small">Not linked anywhere. Do not share this URL.<br>No data saved on this site.</p>
+</div>
+<script>
+function unlock(){
+  var k = document.getElementById('key').value.trim();
+  // PALITAN MO — ikaw lang nakakaalam
+  if(k === 'GEE-FOUNDER-008'){
+    sessionStorage.setItem('geePoolEntered','yes');
+    sessionStorage.setItem('geeFounder','yes');
+    alert('Welcome back, Founder! 👑');
+    window.location.href = 'pool.html';
+  } else {
+    alert('Wrong key.');
+    document.getElementById('key').value = '';
+  }
+}
+</script>
+</body>
+  </html>
